@@ -1,13 +1,10 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172b3a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Wedding Gate">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <title>Alfred & Theresia | Wedding Invitations</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -51,22 +48,13 @@ body{
   max-width:850px;
   line-height:1.6;
 }
-.wrap{
-  max-width:900px;
-  margin:20px auto;
-  padding:0 14px;
-}
+.wrap{max-width:950px;margin:20px auto;padding:0 14px}
 .card{
   background:white;
   border-radius:16px;
   padding:18px;
   margin:14px 0;
   box-shadow:0 3px 18px #1424330c;
-}
-.tabs{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
 }
 button{
   border:0;
@@ -76,21 +64,14 @@ button{
   background:var(--navy);
   color:white;
   cursor:pointer;
+  margin:3px;
 }
-button:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
-button.secondary{
-  background:#e9edf0;
-  color:#1c2730;
-}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#e9edf0;color:#1c2730}
 button.green{background:var(--green)}
 button.red{background:var(--red)}
-.tabs button.active{
-  background:var(--gold);
-  color:#1d2730;
-}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button.active{background:var(--gold);color:#1d2730}
 input,select{
   width:100%;
   padding:13px;
@@ -100,21 +81,9 @@ input,select{
   margin:6px 0 12px;
   background:white;
 }
-label{
-  font-weight:650;
-  font-size:14px;
-}
-.muted{
-  color:#66737d;
-  font-size:13px;
-  line-height:1.5;
-}
+label{font-weight:650;font-size:14px}
+.muted{color:#66737d;font-size:13px;line-height:1.5}
 .hidden{display:none!important}
-.row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
 .result{
   padding:18px;
   border-radius:12px;
@@ -126,31 +95,17 @@ label{
 .invalid{background:#fff0ef;color:var(--red)}
 .warning{background:#fff6df;color:var(--amber)}
 .guest{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
   border:1px solid #e1e6e9;
-  padding:12px;
+  padding:13px;
   border-radius:10px;
-  margin:8px 0;
+  margin:9px 0;
 }
-.guest button{white-space:nowrap}
+.guest-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tablewrap{overflow:auto}
-table{
-  width:100%;
-  border-collapse:collapse;
-  font-size:14px;
-}
-td,th{
-  text-align:left;
-  padding:9px;
-  border-bottom:1px solid #e6eaed;
-}
-.status{
-  font-size:12px;
-  font-weight:700;
-}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid #e6eaed}
+th{background:#f5f7f8}
+.status{font-size:12px;font-weight:750}
 .invite{
   max-width:430px;
   margin:18px auto;
@@ -162,57 +117,25 @@ td,th{
   font-family:Georgia,serif;
   color:#273744;
 }
-.invite .names{
-  font-size:27px;
-  color:#8c6835;
-  margin:18px 0;
-}
-.invite .small{
-  font:12px system-ui;
-  letter-spacing:2px;
-}
-.invite .guestname{
-  font:16px system-ui;
-  font-weight:700;
-  margin:18px 0;
-}
-.invite .details{
-  font:14px system-ui;
-  line-height:1.7;
-  margin:18px 0;
-}
-.qr{
-  display:flex;
-  justify-content:center;
-  margin:18px;
-}
-.foot{
-  text-align:center;
-  color:#68747d;
-  font-size:12px;
-  padding:20px;
-}
+.invite .names{font-size:27px;color:#8c6835;margin:18px 0}
+.invite .small{font:12px system-ui;letter-spacing:2px}
+.invite .guestname{font:17px system-ui;font-weight:700;margin:18px 0}
+.invite .details{font:14px system-ui;line-height:1.7;margin:18px 0}
+.qr{display:flex;justify-content:center;margin:18px}
+.foot{text-align:center;color:#68747d;font-size:12px;padding:20px}
+.history{text-align:left;font-size:13px;font-weight:400;margin-top:12px}
+.history div{padding:7px 0;border-bottom:1px solid #e5e5e5}
 @media print{
   body *{visibility:hidden!important}
   .invite,.invite *{visibility:visible!important}
   .invite{
-    position:absolute;
-    left:0;
-    top:0;
-    width:100%;
-    max-width:none;
-    margin:0;
-    outline:0;
-    box-shadow:none;
+    position:absolute;left:0;top:0;width:100%;
+    max-width:none;margin:0;outline:0;box-shadow:none;
   }
 }
 @media(max-width:560px){
-  .row{grid-template-columns:1fr}
-  .guest{
-    align-items:flex-start;
-    flex-direction:column;
-  }
   .top h1{font-size:23px}
+  .guest-actions button{flex:1}
 }
 </style>
 </head>
@@ -257,59 +180,47 @@ td,th{
         Guest administration
       </button>
 
-      <button class="secondary" onclick="signOut()">
-        Sign out
-      </button>
+      <button class="secondary" onclick="signOut()">Sign out</button>
     </div>
 
     <p id="staffInfo" class="muted"></p>
     <p id="eventInfo" class="muted"></p>
   </div>
 
-  <!-- GATE SCANNER -->
+  <!-- GATE PANEL -->
 
   <section id="gatePanel" class="card">
     <h2>Electronic invitation admission</h2>
 
     <p class="muted">
-      Only signed-in authorised gate staff can verify invitations
-      and record admission. Each person on a couple invitation
-      has an individual admission record.
+      Scan the guest's electronic invitation. Verify the card
+      and select the number of people arriving.
     </p>
 
     <button onclick="startScan()">Open camera scanner</button>
     <button class="secondary" onclick="stopScan()">Stop camera</button>
 
     <div id="reader" style="max-width:420px;margin:14px auto"></div>
-
     <p id="scanInfo" class="muted"></p>
     <div id="gateResult"></div>
   </section>
 
-  <!-- ADMINISTRATION -->
+  <!-- ADMIN PANEL -->
 
   <section id="adminPanel" class="card hidden">
 
     <h2>Guest administration</h2>
 
-    <p class="muted">
-      Create personalised electronic invitations. A single invitation
-      is for one guest. A couple invitation is for two named guests.
-    </p>
+    <h3>Create invitation</h3>
 
     <label>Invitation type</label>
     <select id="inviteType">
-      <option value="single">Single guest</option>
-      <option value="couple">Couple</option>
+      <option value="single">Single guest · 1 person</option>
+      <option value="couple">Couple · 2 people</option>
     </select>
 
-    <label>Guest 1 full name</label>
-    <input id="guest1" placeholder="First guest full name">
-
-    <div id="guest2wrap" class="hidden">
-      <label>Guest 2 full name</label>
-      <input id="guest2" placeholder="Second guest full name">
-    </div>
+    <label>Invitation display name</label>
+    <input id="displayName" placeholder="Example: Mr & Mrs Jonathan">
 
     <button id="createButton" onclick="createInvitation()">
       Create electronic invitation
@@ -322,20 +233,16 @@ td,th{
     <h3>Import guest list from Excel or CSV</h3>
 
     <p class="muted">
-      Supported files: Excel .xlsx, Excel .xls and .csv.
-      Use the first worksheet in your Excel file.
-    </p>
-
-    <p class="muted">
-      Required column headings: <strong>type, guest1, guest2</strong>.
-      Use single or couple in the type column.
+      Required columns: <strong>type, display_name</strong>.
+      Type must be single or couple. For example, a couple can be
+      entered as Mr & Mrs Jonathan.
     </p>
 
     <button class="secondary" onclick="downloadTemplate()">
       Download blank Excel template
     </button>
 
-    <label>Select guest-list file</label>
+    <label>Select Excel or CSV file</label>
     <input
       type="file"
       id="guestFile"
@@ -353,21 +260,21 @@ td,th{
       class="green hidden"
       onclick="confirmImport()"
     >
-      Confirm and import guests
+      Confirm and import invitations
     </button>
 
     <p id="importMsg" class="muted"></p>
 
     <hr>
 
-    <h3>Registered guests</h3>
+    <h3>Registered invitations</h3>
 
     <button class="secondary" onclick="loadGuests()">
-      Refresh guest register
+      Refresh invitation register
     </button>
 
     <button class="secondary" onclick="downloadAttendance()">
-      Download attendance CSV
+      Export attendance CSV
     </button>
 
     <div id="guestTable" class="tablewrap"></div>
@@ -376,22 +283,18 @@ td,th{
 
     <h3>Electronic invitation card</h3>
 
-    <p class="muted">
-      Select an invitation to generate its personalised QR invitation card.
-    </p>
-
+    <label>Select invitation</label>
     <select id="electronicSelect">
       <option value="">Select invitation</option>
     </select>
 
     <button class="secondary" onclick="previewElectronic()">
-      Create invitation card
+      View invitation card
     </button>
 
     <div id="electronicCard"></div>
 
   </section>
-
 </section>
 
 <div class="foot">
@@ -401,9 +304,9 @@ td,th{
 </main>
 
 <script>
-/* -------------------------------------------------------
-   APPLICATION CONFIGURATION
-------------------------------------------------------- */
+/* =======================================================
+   CONFIGURATION
+======================================================= */
 
 const SUPABASE_URL =
   'https://divzvuyndcywyynhjfcb.supabase.co';
@@ -429,7 +332,7 @@ let eventRow = null;
 let scanner = null;
 let guestCache = [];
 let pendingImport = null;
-let currentInvitation = null;
+let currentGateCard = null;
 
 const $ = id => document.getElementById(id);
 
@@ -447,20 +350,15 @@ function escapeHtml(value){
   })[char]);
 }
 
-function showResult(type,title,detail){
-  $('gateResult').innerHTML = `
-    <div class="result ${type}">
-      <div style="font-size:24px">${escapeHtml(title)}</div>
-      <div style="font-size:14px;font-weight:500;margin-top:6px">
-        ${escapeHtml(detail)}
-      </div>
-    </div>
-  `;
+function admissionStatus(status){
+  if(status === 'fully_admitted') return 'FULLY ADMITTED';
+  if(status === 'partially_admitted') return 'PARTIALLY ADMITTED';
+  return 'NOT YET ADMITTED';
 }
 
-/* -------------------------------------------------------
+/* =======================================================
    AUTHENTICATION
-------------------------------------------------------- */
+======================================================= */
 
 async function signIn(){
   const email = $('email').value.trim();
@@ -500,11 +398,13 @@ async function initApp(){
 
   staff = user;
 
+  // This function must already exist in your database.
   const {data,error} = await sb.rpc('get_app_context');
 
   if(error || !data){
     $('auth').classList.remove('hidden');
     $('app').classList.add('hidden');
+
     say(
       'authMsg',
       error?.message || 'Staff access is not configured.'
@@ -520,6 +420,12 @@ async function initApp(){
     date:data.event_date,
     venue:data.venue
   };
+
+  if(!['admin','gate'].includes(role)){
+    await sb.auth.signOut();
+    say('authMsg','Your account is not authorised for this system.');
+    return;
+  }
 
   $('auth').classList.add('hidden');
   $('app').classList.remove('hidden');
@@ -539,12 +445,11 @@ async function initApp(){
     showTab('gate');
   }
 
-  // An invitation link opened in a browser is only checked
-  // after staff authentication. It never admits a guest by itself.
   const params = new URLSearchParams(location.search);
   const token = params.get('invite');
 
   if(token){
+    showTab('gate');
     await verifyInvitation(token);
   }
 }
@@ -556,6 +461,7 @@ async function signOut(){
   staff = null;
   role = null;
   eventRow = null;
+  currentGateCard = null;
 
   $('app').classList.add('hidden');
   $('auth').classList.remove('hidden');
@@ -572,26 +478,12 @@ function showTab(which){
   $('tabAdmin').classList.toggle('active',which === 'admin');
 }
 
-/* -------------------------------------------------------
-   INVITATION TYPE
-------------------------------------------------------- */
-
-$('inviteType').addEventListener('change',()=>{
-  const couple = $('inviteType').value === 'couple';
-
-  $('guest2wrap').classList.toggle('hidden',!couple);
-
-  if(!couple){
-    $('guest2').value = '';
-  }
-});
-
-/* -------------------------------------------------------
+/* =======================================================
    GATE SCANNER
-------------------------------------------------------- */
+======================================================= */
 
 async function startScan(){
-  if(role !== 'admin' && role !== 'gate'){
+  if(!['admin','gate'].includes(role)){
     say('scanInfo','Authorised staff sign-in required.');
     return;
   }
@@ -614,7 +506,7 @@ async function startScan(){
       ()=>{}
     );
 
-    say('scanInfo','Camera active. Scan an electronic invitation QR.');
+    say('scanInfo','Camera active. Scan an electronic invitation.');
   }catch(error){
     scanner = null;
 
@@ -632,7 +524,6 @@ async function stopScan(){
     if(scanner.isScanning){
       await scanner.stop();
     }
-
     await scanner.clear();
   }catch(error){
     console.warn(error);
@@ -642,19 +533,17 @@ async function stopScan(){
 }
 
 async function handleQr(raw){
-  $('gateResult').innerHTML = '';
-
   let token = raw;
 
   try{
     const url = new URL(raw);
     token = url.searchParams.get('invite') || raw;
   }catch(error){
-    // QR may contain the token directly.
+    // QR may contain the invitation token directly.
   }
 
   if(!token || token.length < 20){
-    showResult(
+    showGateMessage(
       'invalid',
       'INVALID QR',
       'This does not appear to be a valid electronic invitation.'
@@ -665,16 +554,28 @@ async function handleQr(raw){
   await verifyInvitation(token);
 }
 
+function showGateMessage(type,title,detail){
+  $('gateResult').innerHTML = `
+    <div class="result ${type}">
+      <div style="font-size:23px">${escapeHtml(title)}</div>
+      <div style="font-size:14px;font-weight:500;margin-top:7px">
+        ${escapeHtml(detail)}
+      </div>
+    </div>
+  `;
+}
+
 async function verifyInvitation(token){
-  if(role !== 'admin' && role !== 'gate'){
-    showResult(
+  if(!['admin','gate'].includes(role)){
+    showGateMessage(
       'invalid',
       'STAFF SIGN-IN REQUIRED',
-      'Sign in using an authorised gate staff account.'
+      'Sign in with an authorised staff account.'
     );
     return;
   }
 
+  currentGateCard = null;
   $('gateResult').innerHTML = '';
   say('scanInfo','Checking invitation...');
 
@@ -684,12 +585,12 @@ async function verifyInvitation(token){
   );
 
   if(error){
-    showResult('invalid','VERIFICATION FAILED',error.message);
+    showGateMessage('invalid','VERIFICATION FAILED',error.message);
     return;
   }
 
-  if(!data || data.status !== 'valid'){
-    showResult(
+  if(!data || !data.invitation_id){
+    showGateMessage(
       'invalid',
       'INVALID INVITATION',
       'This electronic invitation is not registered.'
@@ -697,128 +598,181 @@ async function verifyInvitation(token){
     return;
   }
 
-  say('scanInfo','Invitation verified. Select the arriving guest.');
+  currentGateCard = data;
+  say('scanInfo','Invitation verified.');
 
-  renderInviteeButtons(data.guests || []);
+  renderCardAdmission(data);
 }
 
-function renderInviteeButtons(list){
-  if(!list.length){
-    $('gateResult').innerHTML =
-      '<p class="muted">No registered guests found.</p>';
-    return;
+function renderCardAdmission(data){
+  const limit = Number(data.admission_limit || 1);
+  const admitted = Number(data.admitted_count || 0);
+  const remaining = Number(data.remaining || 0);
+
+  const status = admissionStatus(data.card_status);
+
+  const history = Array.isArray(data.admissions)
+    ? data.admissions
+    : [];
+
+  let historyHtml = '';
+
+  if(history.length){
+    historyHtml = `
+      <div class="history">
+        <strong>Admission history</strong>
+        ${history.map(item=>`
+          <div>
+            Admission ${escapeHtml(item.admission_number)}
+            · ${escapeHtml(
+              item.admitted_at
+                ? new Date(item.admitted_at).toLocaleString()
+                : ''
+            )}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }else{
+    historyHtml = `
+      <p class="muted">No admission has been recorded yet.</p>
+    `;
   }
 
-  $('gateResult').innerHTML =
-    '<h3>Registered guest(s)</h3>' +
-    list.map(guest=>`
-      <div class="guest">
-        <div>
-          <strong>${escapeHtml(guest.full_name)}</strong>
-          <div class="muted">
-            ${guest.admitted ? 'Already admitted' : 'Not yet admitted'}
-          </div>
+  const canAdmitOne = remaining >= 1;
+  const canAdmitTwo = remaining >= 2;
+
+  $('gateResult').innerHTML = `
+    <div class="guest">
+      <h2 style="margin:5px 0">
+        ${escapeHtml(data.display_name)}
+      </h2>
+
+      <p class="muted">
+        ${data.type === 'couple' ? 'COUPLE INVITATION' : 'SINGLE INVITATION'}
+      </p>
+
+      <div class="result ${
+        remaining === 0 ? 'warning' :
+        admitted > 0 ? 'warning' : 'valid'
+      }">
+        <div>${escapeHtml(status)}</div>
+        <div style="font-size:15px;margin-top:8px">
+          Admitted: ${admitted} / ${limit}
         </div>
+        <div style="font-size:15px">
+          Remaining: ${remaining}
+        </div>
+      </div>
+
+      ${historyHtml}
+
+      <div class="guest-actions">
+        <button
+          class="green"
+          ${canAdmitOne ? '' : 'disabled'}
+          onclick="admitCardPeople(1)"
+        >
+          Admit 1
+        </button>
 
         <button
-          class="${guest.admitted ? 'secondary' : 'green'}"
-          ${guest.admitted ? 'disabled' : ''}
-          onclick="admitGuest('${guest.id}')"
+          class="green"
+          ${canAdmitTwo ? '' : 'disabled'}
+          onclick="admitCardPeople(2)"
         >
-          ${guest.admitted ? 'Already admitted' : 'Admit guest'}
+          Admit 2
+        </button>
+
+        <button
+          class="secondary"
+          onclick="refreshCurrentCard()"
+        >
+          Refresh status
         </button>
       </div>
-    `).join('');
+    </div>
+  `;
 }
 
-async function admitGuest(inviteeId){
-  if(role !== 'admin' && role !== 'gate'){
-    showResult('invalid','NOT AUTHORISED','Staff sign-in required.');
+async function admitCardPeople(count){
+  if(!currentGateCard || !['admin','gate'].includes(role)){
+    showGateMessage(
+      'invalid',
+      'NO VERIFIED CARD',
+      'Scan an invitation first.'
+    );
     return;
   }
 
-  const {data,error} = await sb.rpc('admit_guest',{
-    p_invitee_id:inviteeId,
+  const remaining = Number(currentGateCard.remaining || 0);
+
+  if(count > remaining){
+    showGateMessage(
+      'warning',
+      'NOT ENOUGH PLACES',
+      `Only ${remaining} admission(s) remain.`
+    );
+    return;
+  }
+
+  const invitationId = currentGateCard.invitation_id;
+
+  const buttons = $('gateResult').querySelectorAll('button');
+  buttons.forEach(button=>button.disabled = true);
+
+  say('scanInfo','Recording admission...');
+
+  const {data,error} = await sb.rpc('admit_invitation',{
+    p_invitation_id:invitationId,
+    p_count:count,
     p_device_label:navigator.userAgent.slice(0,100)
   });
 
   if(error){
-    showResult('invalid','NOT RECORDED',error.message);
+    showGateMessage('invalid','ADMISSION NOT RECORDED',error.message);
+    await refreshCurrentCard();
     return;
   }
 
-  if(data.status === 'admitted'){
-    showResult(
-      'valid',
-      'ADMITTED',
-      `${data.guest_name} · ${new Date(data.admitted_at).toLocaleTimeString()}`
-    );
+  say(
+    'scanInfo',
+    `Successfully recorded ${count} admission(s).`
+  );
 
-    // Refresh the invitation so the button changes to Already admitted.
-    const params = new URLSearchParams(location.search);
-    const token = params.get('invite');
-
-    if(token){
-      await verifyInvitation(token);
-    }
-
-  }else if(data.status === 'already_admitted'){
-    showResult(
-      'warning',
-      'ALREADY ADMITTED',
-      `${data.guest_name} was previously admitted.`
-    );
-
-    const params = new URLSearchParams(location.search);
-    const token = params.get('invite');
-
-    if(token){
-      await verifyInvitation(token);
-    }
-
-  }else{
-    showResult(
-      'invalid',
-      'INVALID',
-      data.message || 'Admission could not be recorded.'
-    );
-  }
+  await refreshCurrentCard();
 }
 
-/* -------------------------------------------------------
-   CREATE ONE INVITATION
-------------------------------------------------------- */
+async function refreshCurrentCard(){
+  if(!currentGateCard) return;
+
+  const code = currentGateCard.invitation_code;
+
+  await verifyInvitation(code);
+}
+
+/* =======================================================
+   CREATE INVITATION
+======================================================= */
 
 async function createInvitation(){
-  if(role !== 'admin') return;
+  if(role !== 'admin' || !eventRow) return;
 
   const type = $('inviteType').value;
-  const guest1 = $('guest1').value.trim();
-  const guest2 = $('guest2').value.trim();
+  const displayName = $('displayName').value.trim();
 
-  if(guest1.length < 2){
-    say('createMsg','Enter the first guest full name.');
-    return;
-  }
-
-  if(type === 'couple' && guest2.length < 2){
-    say('createMsg','Enter the second guest full name.');
-    return;
-  }
-
-  if(type === 'single' && guest2){
-    say('createMsg','A single invitation can contain only one guest.');
+  if(displayName.length < 2){
+    say('createMsg','Enter the invitation display name.');
     return;
   }
 
   $('createButton').disabled = true;
-  say('createMsg','Saving invitation...');
+  say('createMsg','Creating invitation...');
 
-  const {data,error} = await sb.rpc('admin_create_invitation',{
+  const {data,error} = await sb.rpc('admin_create_card',{
     p_event_id:eventRow.id,
     p_type:type,
-    p_guest1:guest1,
-    p_guest2:type === 'couple' ? guest2 : null
+    p_display_name:displayName
   });
 
   $('createButton').disabled = false;
@@ -828,25 +782,22 @@ async function createInvitation(){
     return;
   }
 
-  currentInvitation = data;
+  if(!data || !data.invitation_id){
+    say('createMsg','The database did not return the new invitation.');
+    return;
+  }
 
-  say(
-    'createMsg',
-    `Invitation created successfully for ${guest1}${guest2 ? ' & ' + guest2 : ''}.`
-  );
+  $('displayName').value = '';
 
-  $('guest1').value = '';
-  $('guest2').value = '';
+  say('createMsg','Electronic invitation created successfully.');
 
   await loadGuests();
-
-  // Automatically prepare the newly created invitation card.
   await showInvitationCard(data.invitation_id);
 }
 
-/* -------------------------------------------------------
+/* =======================================================
    EXCEL AND CSV IMPORT
-------------------------------------------------------- */
+======================================================= */
 
 function normaliseHeader(value){
   return String(value || '')
@@ -858,22 +809,17 @@ function normaliseHeader(value){
 function normaliseType(value){
   const type = String(value || '').trim().toLowerCase();
 
-  if(type === 'single' || type === 's'){
-    return 'single';
-  }
-
-  if(type === 'couple' || type === 'c'){
-    return 'couple';
-  }
+  if(type === 'single' || type === 's') return 'single';
+  if(type === 'couple' || type === 'c') return 'couple';
 
   return type;
 }
 
 function downloadTemplate(){
   const rows = [
-    ['type','guest1','guest2'],
-    ['single','John Peter',''],
-    ['couple','Peter Simon','Mary Simon']
+    ['type','display_name'],
+    ['single','John Peter'],
+    ['couple','Mr & Mrs Jonathan']
   ];
 
   const sheet = XLSX.utils.aoa_to_sheet(rows);
@@ -881,7 +827,7 @@ function downloadTemplate(){
 
   XLSX.utils.book_append_sheet(book,sheet,'Guest List');
 
-  XLSX.writeFile(book,'Wedding_Guest_List_Template.xlsx');
+  XLSX.writeFile(book,'Wedding_Invitation_Template.xlsx');
 }
 
 async function previewImport(){
@@ -913,30 +859,36 @@ async function previewImport(){
       return;
     }
 
-    const sheet = workbook.Sheets[sheetName];
+    const rows = XLSX.utils.sheet_to_json(
+      workbook.Sheets[sheetName],
+      {
+        header:1,
+        defval:'',
+        raw:false,
+        blankrows:false
+      }
+    );
 
-    const rawRows = XLSX.utils.sheet_to_json(sheet,{
-      header:1,
-      defval:'',
-      raw:false,
-      blankrows:false
-    });
-
-    if(rawRows.length < 2){
-      say('importMsg','The file has no guest records.');
+    if(rows.length < 2){
+      say('importMsg','The file has no invitation records.');
       return;
     }
 
-    const headers = rawRows[0].map(normaliseHeader);
+    const headers = rows[0].map(normaliseHeader);
 
     const typeIndex = headers.indexOf('type');
-    const guest1Index = headers.indexOf('guest1');
-    const guest2Index = headers.indexOf('guest2');
 
-    if(typeIndex < 0 || guest1Index < 0 || guest2Index < 0){
+    // Accept guest1 as an older column heading too.
+    let nameIndex = headers.indexOf('display_name');
+
+    if(nameIndex < 0){
+      nameIndex = headers.indexOf('guest1');
+    }
+
+    if(typeIndex < 0 || nameIndex < 0){
       say(
         'importMsg',
-        'Missing required columns. Your headings must be: type, guest1, guest2.'
+        'Required headings: type, display_name. The older guest1 heading is also accepted.'
       );
       return;
     }
@@ -944,43 +896,29 @@ async function previewImport(){
     const validRows = [];
     const errors = [];
 
-    for(let i=1;i<rawRows.length;i++){
-      const row = rawRows[i];
+    for(let i=1;i<rows.length;i++){
+      const row = rows[i];
 
       if(!row || row.every(value=>String(value).trim()==='')){
         continue;
       }
 
       const type = normaliseType(row[typeIndex]);
-      const guest1 = String(row[guest1Index] || '').trim();
-      const guest2 = String(row[guest2Index] || '').trim();
-
-      const rowNumber = i + 1;
+      const displayName = String(row[nameIndex] || '').trim();
 
       if(!['single','couple'].includes(type)){
-        errors.push(`Row ${rowNumber}: type must be single or couple.`);
+        errors.push(`Row ${i+1}: type must be single or couple.`);
         continue;
       }
 
-      if(guest1.length < 2){
-        errors.push(`Row ${rowNumber}: first guest name is missing.`);
-        continue;
-      }
-
-      if(type === 'couple' && guest2.length < 2){
-        errors.push(`Row ${rowNumber}: second guest name is missing.`);
-        continue;
-      }
-
-      if(type === 'single' && guest2){
-        errors.push(`Row ${rowNumber}: single invitation has a second guest.`);
+      if(displayName.length < 2){
+        errors.push(`Row ${i+1}: display name is missing.`);
         continue;
       }
 
       validRows.push({
         type,
-        guest1,
-        guest2
+        display_name:displayName
       });
     }
 
@@ -990,9 +928,10 @@ async function previewImport(){
           <strong>Import cannot proceed</strong>
           <p>${errors.length} issue(s) found.</p>
           <div style="text-align:left;font-weight:400">
-            ${errors.slice(0,30).map(x=>`<div>${escapeHtml(x)}</div>`).join('')}
+            ${errors.slice(0,30).map(x=>`
+              <div>${escapeHtml(x)}</div>
+            `).join('')}
           </div>
-          ${errors.length > 30 ? '<p>Only the first 30 errors are shown.</p>' : ''}
         </div>
       `;
 
@@ -1001,19 +940,21 @@ async function previewImport(){
     }
 
     if(!validRows.length){
-      say('importMsg','No valid guest rows were found.');
+      say('importMsg','No valid invitation records found.');
       return;
     }
 
     pendingImport = validRows;
 
+    const singles = validRows.filter(x=>x.type === 'single').length;
+    const couples = validRows.filter(x=>x.type === 'couple').length;
+
     $('importPreview').innerHTML = `
       <div class="result valid">
-        <div style="font-size:23px">${validRows.length}</div>
+        <div style="font-size:25px">${validRows.length}</div>
         <div>Invitations ready for import</div>
         <p class="muted">
-          ${validRows.filter(x=>x.type==='single').length} single invitations ·
-          ${validRows.filter(x=>x.type==='couple').length} couple invitations
+          ${singles} single invitations · ${couples} couple invitations
         </p>
         <p class="muted">
           All rows passed validation. No records have been saved yet.
@@ -1023,10 +964,7 @@ async function previewImport(){
 
     $('confirmImportButton').classList.remove('hidden');
 
-    say(
-      'importMsg',
-      'Review the import summary, then confirm to save the invitations.'
-    );
+    say('importMsg','Review the summary and confirm to save.');
 
   }catch(error){
     pendingImport = null;
@@ -1042,7 +980,7 @@ async function confirmImport(){
 
   say('importMsg','Importing invitations. Please wait...');
 
-  const {data,error} = await sb.rpc('admin_import_invitations',{
+  const {data,error} = await sb.rpc('admin_import_cards',{
     p_event_id:eventRow.id,
     p_rows:pendingImport
   });
@@ -1051,11 +989,11 @@ async function confirmImport(){
   $('previewImportButton').disabled = false;
 
   if(error){
-    say('importMsg','Import failed. No rows were saved. ' + error.message);
+    say('importMsg','Import failed: ' + error.message);
     return;
   }
 
-  const count = data?.imported ?? 0;
+  const count = data?.imported_count ?? 0;
 
   say(
     'importMsg',
@@ -1071,21 +1009,22 @@ async function confirmImport(){
   await loadGuests();
 }
 
-/* -------------------------------------------------------
-   ADMIN GUEST REGISTER
-------------------------------------------------------- */
+/* =======================================================
+   ADMIN INVITATION REGISTER
+======================================================= */
 
 async function loadGuests(){
   if(role !== 'admin' || !eventRow) return;
 
-  say('importMsg','Loading guest register...');
+  say('importMsg','Loading invitation register...');
 
-  const {data,error} = await sb.rpc('admin_list_guests',{
+  const {data,error} = await sb.rpc('admin_list_cards',{
     p_event_id:eventRow.id
   });
 
   if(error){
     $('guestTable').textContent = error.message;
+    say('importMsg','Could not load invitation register.');
     return;
   }
 
@@ -1099,18 +1038,35 @@ async function loadGuests(){
       <table>
         <thead>
           <tr>
-            <th>Guest</th>
-            <th>Invitation</th>
-            <th>Admission</th>
+            <th>Display name</th>
+            <th>Type</th>
+            <th>Admitted</th>
+            <th>Remaining</th>
+            <th>Status</th>
+            <th>Card</th>
           </tr>
         </thead>
         <tbody>
-          ${guestCache.map(g=>`
+          ${guestCache.map(card=>`
             <tr>
-              <td>${escapeHtml(g.guest_name)}</td>
-              <td>${escapeHtml(g.invitation_type)}</td>
+              <td>${escapeHtml(card.display_name)}</td>
+              <td>${escapeHtml(card.type)}</td>
+              <td>
+                ${Number(card.admitted_count || 0)}
+                /
+                ${Number(card.admission_limit || 1)}
+              </td>
+              <td>${Number(card.remaining || 0)}</td>
               <td class="status">
-                ${g.admitted ? 'ADMITTED' : 'PENDING'}
+                ${escapeHtml(admissionStatus(card.status))}
+              </td>
+              <td>
+                <button
+                  class="secondary"
+                  onclick="showInvitationCard('${card.invitation_id}')"
+                >
+                  View
+                </button>
               </td>
             </tr>
           `).join('')}
@@ -1119,52 +1075,77 @@ async function loadGuests(){
     `;
   }
 
-  const invitations = new Map();
-
-  guestCache.forEach(g=>{
-    if(!invitations.has(g.invitation_id)){
-      invitations.set(g.invitation_id,{
-        id:g.invitation_id,
-        names:[],
-        code:g.invitation_code
-      });
-    }
-
-    invitations.get(g.invitation_id).names.push(g.guest_name);
-  });
-
   $('electronicSelect').innerHTML =
     '<option value="">Select invitation</option>' +
-    Array.from(invitations.values()).map(inv=>`
-      <option value="${inv.id}">
-        ${escapeHtml(inv.names.join(' & '))}
+    guestCache.map(card=>`
+      <option value="${card.invitation_id}">
+        ${escapeHtml(card.display_name)}
       </option>
     `).join('');
 
-  say('importMsg',`${guestCache.length} registered guest record(s).`);
+  say('importMsg',`${guestCache.length} invitation card(s) registered.`);
 }
 
-/* -------------------------------------------------------
+/* =======================================================
    ATTENDANCE EXPORT
-------------------------------------------------------- */
+======================================================= */
 
 function downloadAttendance(){
   if(role !== 'admin') return;
 
   if(!guestCache.length){
-    say('importMsg','No guest records available to download.');
+    say('importMsg','No invitation records available.');
     return;
   }
 
-  const rows = [
-    ['Guest name','Invitation type','Admission status','Admission time'],
-    ...guestCache.map(g=>[
-      g.guest_name,
-      g.invitation_type,
-      g.admitted ? 'Admitted' : 'Pending',
-      g.admitted_at || ''
-    ])
-  ];
+  const rows = [[
+    'Display name',
+    'Invitation type',
+    'Admission capacity',
+    'Admitted count',
+    'Remaining',
+    'Status',
+    'Admission number',
+    'Admission time',
+    'Staff user',
+    'Device'
+  ]];
+
+  guestCache.forEach(card=>{
+    const history = Array.isArray(card.admissions)
+      ? card.admissions
+      : [];
+
+    if(!history.length){
+      rows.push([
+        card.display_name,
+        card.type,
+        card.admission_limit,
+        card.admitted_count,
+        card.remaining,
+        card.status,
+        '',
+        '',
+        '',
+        ''
+      ]);
+    }else{
+      history.forEach(item=>{
+        rows.push([
+          card.display_name,
+          card.type,
+          card.admission_limit,
+          card.admitted_count,
+          card.remaining,
+          card.status,
+          item.admission_number,
+          item.admitted_at || '',
+          item.admitted_by || '',
+          item.device_label || ''
+        ]);
+      });
+    }
+  });
 
   const csv = rows.map(row=>
     row.map(value=>
@@ -1181,15 +1162,15 @@ function downloadAttendance(){
   const a = document.createElement('a');
 
   a.href = url;
-  a.download = 'Wedding_Attendance.csv';
+  a.download = 'Wedding_Attendance_Report.csv';
   a.click();
 
   URL.revokeObjectURL(url);
 }
 
-/* -------------------------------------------------------
+/* =======================================================
    ELECTRONIC INVITATION CARD
-------------------------------------------------------- */
+======================================================= */
 
 async function previewElectronic(){
   const id = $('electronicSelect').value;
@@ -1205,31 +1186,30 @@ async function previewElectronic(){
 async function showInvitationCard(invitationId){
   if(role !== 'admin') return;
 
-  const invitation = guestCache.find(
-    g=>g.invitation_id === invitationId
+  let card = guestCache.find(
+    item=>item.invitation_id === invitationId
   );
 
-  if(!invitation){
+  if(!card){
     await loadGuests();
+
+    card = guestCache.find(
+      item=>item.invitation_id === invitationId
+    );
   }
 
-  const matching = guestCache.filter(
-    g=>g.invitation_id === invitationId
-  );
-
-  if(!matching.length){
+  if(!card){
     say('createMsg','Invitation could not be found.');
     return;
   }
-
-  const names = matching.map(g=>g.guest_name);
-  const code = matching[0].invitation_code;
 
   const invitationUrl =
     location.origin +
     location.pathname +
     '?invite=' +
-    encodeURIComponent(code);
+    encodeURIComponent(card.invitation_code);
+
+  const capacity = Number(card.admission_limit || 1);
 
   $('electronicCard').innerHTML = `
     <div class="invite">
@@ -1247,7 +1227,7 @@ async function showInvitationCard(invitationId){
       </div>
 
       <div class="guestname">
-        ${escapeHtml(names.join(' & '))}
+        ${escapeHtml(card.display_name)}
       </div>
 
       <div style="font-size:17px;margin:18px">
@@ -1273,6 +1253,9 @@ async function showInvitationCard(invitationId){
         PLEASE PRESENT AT THE ENTRANCE
       </div>
 
+      <p style="font:12px system-ui;margin-top:15px">
+        Invitation capacity: ${capacity} person(s)
+      </p>
     </div>
 
     <div style="text-align:center">
@@ -1282,8 +1265,8 @@ async function showInvitationCard(invitationId){
 
   new QRCode($('electronicQr'),{
     text:invitationUrl,
-    width:160,
-    height:160,
+    width:170,
+    height:170,
     correctLevel:QRCode.CorrectLevel.H
   });
 
@@ -1293,9 +1276,9 @@ async function showInvitationCard(invitationId){
   });
 }
 
-/* -------------------------------------------------------
+/* =======================================================
    START APPLICATION
-------------------------------------------------------- */
+======================================================= */
 
 (async function boot(){
   try{
