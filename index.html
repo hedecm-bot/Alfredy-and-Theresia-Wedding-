@@ -13,110 +13,37 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
-:root{
-  --navy:#172b3a;
-  --gold:#b58b4a;
-  --cream:#fbf8f1;
-  --green:#18794e;
-  --red:#b42318;
-  --amber:#9a6700;
-}
+:root{--navy:#172b3a;--gold:#b58b4a;--cream:#fbf8f1;--green:#18794e;--red:#b42318;--amber:#9a6700}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#f3f5f6;
-  color:#1c2730;
-  font:16px system-ui,-apple-system,Segoe UI,sans-serif;
-}
-.top{
-  background:var(--navy);
-  color:white;
-  padding:22px 16px;
-  text-align:center;
-  border-bottom:4px solid var(--gold);
-}
-.top h1{
-  font-family:Georgia,serif;
-  font-weight:500;
-  margin:0;
-  font-size:27px;
-}
-.top p{
-  margin:8px auto 0;
-  color:#e8d8b9;
-  font-size:12px;
-  max-width:850px;
-  line-height:1.6;
-}
+body{margin:0;background:#f3f5f6;color:#1c2730;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+.top{background:var(--navy);color:white;padding:22px 16px;text-align:center;border-bottom:4px solid var(--gold)}
+.top h1{font-family:Georgia,serif;font-weight:500;margin:0;font-size:27px}
+.top p{margin:8px auto 0;color:#e8d8b9;font-size:12px;max-width:850px;line-height:1.6}
 .wrap{max-width:950px;margin:20px auto;padding:0 14px}
-.card{
-  background:white;
-  border-radius:16px;
-  padding:18px;
-  margin:14px 0;
-  box-shadow:0 3px 18px #1424330c;
-}
-button{
-  border:0;
-  border-radius:10px;
-  padding:12px 15px;
-  font-weight:700;
-  background:var(--navy);
-  color:white;
-  cursor:pointer;
-  margin:3px;
-}
+.card{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 18px #1424330c}
+button{border:0;border-radius:10px;padding:12px 15px;font-weight:700;background:var(--navy);color:white;cursor:pointer;margin:3px}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.secondary{background:#e9edf0;color:#1c2730}
 button.green{background:var(--green)}
 button.red{background:var(--red)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button.active{background:var(--gold);color:#1d2730}
-input,select{
-  width:100%;
-  padding:13px;
-  border:1px solid #cbd3d9;
-  border-radius:10px;
-  font:inherit;
-  margin:6px 0 12px;
-  background:white;
-}
+input,select{width:100%;padding:13px;border:1px solid #cbd3d9;border-radius:10px;font:inherit;margin:6px 0 12px;background:white}
 label{font-weight:650;font-size:14px}
 .muted{color:#66737d;font-size:13px;line-height:1.5}
 .hidden{display:none!important}
-.result{
-  padding:18px;
-  border-radius:12px;
-  text-align:center;
-  font-weight:800;
-  margin-top:14px;
-}
+.result{padding:18px;border-radius:12px;text-align:center;font-weight:800;margin-top:14px}
 .valid{background:#e8f5ed;color:var(--green)}
 .invalid{background:#fff0ef;color:var(--red)}
 .warning{background:#fff6df;color:var(--amber)}
-.guest{
-  border:1px solid #e1e6e9;
-  padding:13px;
-  border-radius:10px;
-  margin:9px 0;
-}
+.guest{border:1px solid #e1e6e9;padding:13px;border-radius:10px;margin:9px 0}
 .guest-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tablewrap{overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{text-align:left;padding:10px;border-bottom:1px solid #e6eaed}
 th{background:#f5f7f8}
 .status{font-size:12px;font-weight:750}
-.invite{
-  max-width:430px;
-  margin:18px auto;
-  padding:28px 22px;
-  text-align:center;
-  background:var(--cream);
-  border:1px solid #d8c29d;
-  outline:5px solid #f1e8d8;
-  font-family:Georgia,serif;
-  color:#273744;
-}
+.invite{max-width:430px;margin:18px auto;padding:28px 22px;text-align:center;background:var(--cream);border:1px solid #d8c29d;outline:5px solid #f1e8d8;font-family:Georgia,serif;color:#273744}
 .invite .names{font-size:27px;color:#8c6835;margin:18px 0}
 .invite .small{font:12px system-ui;letter-spacing:2px}
 .invite .guestname{font:17px system-ui;font-weight:700;margin:18px 0}
@@ -125,1191 +52,542 @@ th{background:#f5f7f8}
 .foot{text-align:center;color:#68747d;font-size:12px;padding:20px}
 .history{text-align:left;font-size:13px;font-weight:400;margin-top:12px}
 .history div{padding:7px 0;border-bottom:1px solid #e5e5e5}
-@media print{
-  body *{visibility:hidden!important}
-  .invite,.invite *{visibility:visible!important}
-  .invite{
-    position:absolute;left:0;top:0;width:100%;
-    max-width:none;margin:0;outline:0;box-shadow:none;
-  }
-}
-@media(max-width:560px){
-  .top h1{font-size:23px}
-  .guest-actions button{flex:1}
-}
+.import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}
+@media print{body *{visibility:hidden!important}.invite,.invite *{visibility:visible!important}.invite{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;outline:0;box-shadow:none}}
+@media(max-width:560px){.top h1{font-size:23px}.guest-actions button{flex:1}}
 </style>
 </head>
 
 <body>
-
 <header class="top">
-  <h1>Alfred F. Mhina & Theresia P. Marcel</h1>
-  <p>
-    WEDDING CEREMONY · UKOMBOZI CHURCH, TEGETA SKANKA
-    · CELEBRATIONS · BANORA LTD HALL, SURVEY MLALAKUWA
-    · OPPOSITE MLIMANI CITY VILLAGE
-  </p>
+<h1>Alfred F. Mhina & Theresia P. Marcel</h1>
+<p>WEDDING CEREMONY · UKOMBOZI CHURCH, TEGETA SKANKA · CELEBRATIONS · BANORA LTD HALL, SURVEY MLALAKUWA · OPPOSITE MLIMANI CITY VILLAGE</p>
 </header>
 
 <main class="wrap">
-
 <section id="auth" class="card">
-  <h2>Staff sign in</h2>
-
-  <label>Email</label>
-  <input id="email" type="email" autocomplete="username">
-
-  <label>Password</label>
-  <input id="password" type="password" autocomplete="current-password">
-
-  <button id="signInButton" onclick="signIn()">Sign in</button>
-  <p id="authMsg" class="muted">
-    Enter your authorised staff email and password.
-  </p>
+<h2>Staff sign in</h2>
+<label>Email</label>
+<input id="email" type="email" autocomplete="username">
+<label>Password</label>
+<input id="password" type="password" autocomplete="current-password">
+<button id="signInButton" onclick="signIn()">Sign in</button>
+<p id="authMsg" class="muted">Enter your authorised staff email and password.</p>
 </section>
 
 <section id="app" class="hidden">
-
-  <div class="card">
-    <div class="tabs">
-      <button id="tabGate" class="active" onclick="showTab('gate')">
-        Gate scanner
-      </button>
-
-      <button id="tabAdmin" onclick="showTab('admin')">
-        Guest administration
-      </button>
-
-      <button class="secondary" onclick="signOut()">Sign out</button>
-    </div>
-
-    <p id="staffInfo" class="muted"></p>
-    <p id="eventInfo" class="muted"></p>
-  </div>
-
-  <!-- GATE PANEL -->
-
-  <section id="gatePanel" class="card">
-    <h2>Electronic invitation admission</h2>
-
-    <p class="muted">
-      Scan the guest's electronic invitation. Verify the card
-      and select the number of people arriving.
-    </p>
-
-    <button onclick="startScan()">Open camera scanner</button>
-    <button class="secondary" onclick="stopScan()">Stop camera</button>
-
-    <div id="reader" style="max-width:420px;margin:14px auto"></div>
-    <p id="scanInfo" class="muted"></p>
-    <div id="gateResult"></div>
-  </section>
-
-  <!-- ADMIN PANEL -->
-
-  <section id="adminPanel" class="card hidden">
-
-    <h2>Guest administration</h2>
-
-    <h3>Create invitation</h3>
-
-    <label>Invitation type</label>
-    <select id="inviteType">
-      <option value="single">Single guest · 1 person</option>
-      <option value="couple">Couple · 2 people</option>
-    </select>
-
-    <label>Invitation display name</label>
-    <input id="displayName" placeholder="Example: Mr & Mrs Jonathan">
-
-    <button id="createButton" onclick="createInvitation()">
-      Create electronic invitation
-    </button>
-
-    <p id="createMsg" class="muted"></p>
-
-    <hr>
-
-    <h3>Import guest list from Excel or CSV</h3>
-
-    <p class="muted">
-      Required columns: <strong>type, display_name</strong>.
-      Type must be single or couple. For example, a couple can be
-      entered as Mr & Mrs Jonathan.
-    </p>
-
-    <button class="secondary" onclick="downloadTemplate()">
-      Download blank Excel template
-    </button>
-
-    <label>Select Excel or CSV file</label>
-    <input
-      type="file"
-      id="guestFile"
-      accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
-    >
-
-    <button id="previewImportButton" class="secondary" onclick="previewImport()">
-      Preview guest list
-    </button>
-
-    <div id="importPreview"></div>
-
-    <button
-      id="confirmImportButton"
-      class="green hidden"
-      onclick="confirmImport()"
-    >
-      Confirm and import invitations
-    </button>
-
-    <p id="importMsg" class="muted"></p>
-
-    <hr>
-
-    <h3>Registered invitations</h3>
-
-    <button class="secondary" onclick="loadGuests()">
-      Refresh invitation register
-    </button>
-
-    <button class="secondary" onclick="downloadAttendance()">
-      Export attendance CSV
-    </button>
-
-    <div id="guestTable" class="tablewrap"></div>
-
-    <hr>
-
-    <h3>Electronic invitation card</h3>
-
-    <label>Select invitation</label>
-    <select id="electronicSelect">
-      <option value="">Select invitation</option>
-    </select>
-
-    <button class="secondary" onclick="previewElectronic()">
-      View invitation card
-    </button>
-
-    <div id="electronicCard"></div>
-
-  </section>
-</section>
-
-<div class="foot">
-  Private wedding admission system · Authorised staff only
+<div class="card">
+<div class="tabs">
+<button id="tabGate" class="active" onclick="showTab('gate')">Gate scanner</button>
+<button id="tabAdmin" onclick="showTab('admin')">Guest administration</button>
+<button class="secondary" onclick="signOut()">Sign out</button>
+</div>
+<p id="staffInfo" class="muted"></p>
+<p id="eventInfo" class="muted"></p>
 </div>
 
+<section id="gatePanel" class="card">
+<h2>Electronic invitation admission</h2>
+<p class="muted">Scan the guest's electronic invitation. Verify the card and select the number of people arriving.</p>
+<button onclick="startScan()">Open camera scanner</button>
+<button class="secondary" onclick="stopScan()">Stop camera</button>
+<div id="reader" style="max-width:420px;margin:14px auto"></div>
+<p id="scanInfo" class="muted"></p>
+<div id="gateResult"></div>
+</section>
+
+<section id="adminPanel" class="card hidden">
+<h2>Guest administration</h2>
+<h3>Create invitation</h3>
+<label>Invitation type</label>
+<select id="inviteType">
+<option value="single">Single guest · 1 person</option>
+<option value="couple">Couple · 2 people</option>
+</select>
+<label>Invitation display name</label>
+<input id="displayName" placeholder="Example: Mr & Mrs Jonathan">
+<button id="createButton" onclick="createInvitation()">Create electronic invitation</button>
+<p id="createMsg" class="muted"></p>
+
+<hr>
+<h3>Import and clean guest list</h3>
+<p class="muted">
+Upload a guest list even when its column headings differ from the template. The system will examine the worksheets, identify name and invitation-type columns, standardise the records and check for duplicates. Review the preview before importing.
+</p>
+<button class="secondary" onclick="downloadTemplate()">Download Excel template</button>
+<label>Select guest list file</label>
+<input type="file" id="guestFile" accept=".xlsx,.xls,.csv,.tsv,.txt,.json,.ods,.xlsm">
+<p class="muted">Supported formats depend on the file's contents and spreadsheet library. Excel workbooks can contain multiple worksheets.</p>
+<button id="previewImportButton" class="secondary" onclick="previewImport()">Analyse and preview file</button>
+<div id="importPreview"></div>
+<button id="confirmImportButton" class="green hidden" onclick="confirmImport()">Confirm and import clean invitations</button>
+<p id="importMsg" class="muted"></p>
+
+<hr>
+<h3>Registered invitations</h3>
+<button class="secondary" onclick="loadGuests()">Refresh invitation register</button>
+<button class="secondary" onclick="downloadAttendance()">Export attendance CSV</button>
+<div id="guestTable" class="tablewrap"></div>
+
+<hr>
+<h3>Electronic invitation card</h3>
+<label>Select invitation</label>
+<select id="electronicSelect"><option value="">Select invitation</option></select>
+<button class="secondary" onclick="previewElectronic()">View invitation card</button>
+<div id="electronicCard"></div>
+</section>
+</section>
+
+<div class="foot">Private wedding admission system · Authorised staff only</div>
 </main>
 
 <script>
-/* =======================================================
-   CONFIGURATION
-======================================================= */
+/* CONFIGURATION */
+const SUPABASE_URL='https://divzvuyndcywyynhjfcb.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_JPa-hOb4A5wewHL7ybYXLw_NjWCV0bM';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+});
 
-const SUPABASE_URL =
-  'https://divzvuyndcywyynhjfcb.supabase.co';
-
-const SUPABASE_PUBLISHABLE_KEY =
-  'sb_publishable_JPa-hOb4A5wewHL7ybYXLw_NjWCV0bM';
-
-const sb = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY,
-  {
-    auth:{
-      persistSession:true,
-      autoRefreshToken:true,
-      detectSessionInUrl:true
-    }
-  }
-);
-
-let staff = null;
-let role = null;
-let eventRow = null;
-let scanner = null;
-let guestCache = [];
-let pendingImport = null;
-let currentGateCard = null;
-
-const $ = id => document.getElementById(id);
-
-function say(id,message){
-  $(id).textContent = message;
-}
-
-function escapeHtml(value){
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  })[char]);
-}
-
+let staff=null,role=null,eventRow=null,scanner=null,guestCache=[],pendingImport=null,currentGateCard=null;
+const $=id=>document.getElementById(id);
+function say(id,message){$(id).textContent=message}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
 function admissionStatus(status){
-  if(status === 'fully_admitted') return 'FULLY ADMITTED';
-  if(status === 'partially_admitted') return 'PARTIALLY ADMITTED';
+  if(status==='fully_admitted')return 'FULLY ADMITTED';
+  if(status==='partially_admitted')return 'PARTIALLY ADMITTED';
   return 'NOT YET ADMITTED';
 }
 
-/* =======================================================
-   AUTHENTICATION
-======================================================= */
-
+/* AUTHENTICATION */
 async function signIn(){
-  const email = $('email').value.trim();
-  const password = $('password').value;
-
-  if(!email || !password){
-    say('authMsg','Enter your email and password.');
-    return;
-  }
-
-  $('signInButton').disabled = true;
-  say('authMsg','Signing in...');
-
-  const {error} = await sb.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  $('signInButton').disabled = false;
-
-  if(error){
-    say('authMsg',error.message);
-    return;
-  }
-
+  const email=$('email').value.trim(),password=$('password').value;
+  if(!email||!password){say('authMsg','Enter your email and password.');return}
+  $('signInButton').disabled=true;say('authMsg','Signing in...');
+  const {error}=await sb.auth.signInWithPassword({email,password});
+  $('signInButton').disabled=false;
+  if(error){say('authMsg',error.message);return}
   await initApp();
 }
-
 async function initApp(){
-  const {data:{user},error:authError} = await sb.auth.getUser();
-
-  if(authError || !user){
-    $('auth').classList.remove('hidden');
-    $('app').classList.add('hidden');
-    return;
+  const {data:{user},error:authError}=await sb.auth.getUser();
+  if(authError||!user){$('auth').classList.remove('hidden');$('app').classList.add('hidden');return}
+  staff=user;
+  const {data,error}=await sb.rpc('get_app_context');
+  if(error||!data){
+    $('auth').classList.remove('hidden');$('app').classList.add('hidden');
+    say('authMsg',error?.message||'Staff access is not configured.');return;
   }
-
-  staff = user;
-
-  // This function must already exist in your database.
-  const {data,error} = await sb.rpc('get_app_context');
-
-  if(error || !data){
-    $('auth').classList.remove('hidden');
-    $('app').classList.add('hidden');
-
-    say(
-      'authMsg',
-      error?.message || 'Staff access is not configured.'
-    );
-    return;
-  }
-
-  role = data.role;
-
-  eventRow = {
-    id:data.event_id,
-    name:data.event_name,
-    date:data.event_date,
-    venue:data.venue
-  };
-
+  role=data.role;
+  eventRow={id:data.event_id,name:data.event_name,date:data.event_date,venue:data.venue};
   if(!['admin','gate'].includes(role)){
-    await sb.auth.signOut();
-    say('authMsg','Your account is not authorised for this system.');
-    return;
+    await sb.auth.signOut();say('authMsg','Your account is not authorised for this system.');return;
   }
-
-  $('auth').classList.add('hidden');
-  $('app').classList.remove('hidden');
-
-  $('staffInfo').textContent =
-    `Signed in: ${data.full_name} · ${role}`;
-
-  $('eventInfo').textContent =
-    `${data.event_name} · ${data.event_date}`;
-
-  $('tabAdmin').classList.toggle('hidden',role !== 'admin');
-
-  if(role === 'admin'){
-    showTab('admin');
-    await loadGuests();
-  }else{
-    showTab('gate');
-  }
-
-  const params = new URLSearchParams(location.search);
-  const token = params.get('invite');
-
-  if(token){
-    showTab('gate');
-    await verifyInvitation(token);
-  }
+  $('auth').classList.add('hidden');$('app').classList.remove('hidden');
+  $('staffInfo').textContent=`Signed in: ${data.full_name} · ${role}`;
+  $('eventInfo').textContent=`${data.event_name} · ${data.event_date}`;
+  $('tabAdmin').classList.toggle('hidden',role!=='admin');
+  if(role==='admin'){showTab('admin');await loadGuests()}else showTab('gate');
+  const token=new URLSearchParams(location.search).get('invite');
+  if(token){showTab('gate');await verifyInvitation(token)}
 }
-
 async function signOut(){
-  await stopScan();
-  await sb.auth.signOut();
-
-  staff = null;
-  role = null;
-  eventRow = null;
-  currentGateCard = null;
-
-  $('app').classList.add('hidden');
-  $('auth').classList.remove('hidden');
-  $('password').value = '';
-
+  await stopScan();await sb.auth.signOut();
+  staff=null;role=null;eventRow=null;currentGateCard=null;
+  $('app').classList.add('hidden');$('auth').classList.remove('hidden');$('password').value='';
   say('authMsg','You have signed out.');
 }
-
 function showTab(which){
-  $('gatePanel').classList.toggle('hidden',which !== 'gate');
-  $('adminPanel').classList.toggle('hidden',which !== 'admin');
-
-  $('tabGate').classList.toggle('active',which === 'gate');
-  $('tabAdmin').classList.toggle('active',which === 'admin');
+  $('gatePanel').classList.toggle('hidden',which!=='gate');
+  $('adminPanel').classList.toggle('hidden',which!=='admin');
+  $('tabGate').classList.toggle('active',which==='gate');
+  $('tabAdmin').classList.toggle('active',which==='admin');
 }
 
-/* =======================================================
-   GATE SCANNER
-======================================================= */
-
+/* GATE SCANNER */
 async function startScan(){
-  if(!['admin','gate'].includes(role)){
-    say('scanInfo','Authorised staff sign-in required.');
-    return;
-  }
-
-  if(scanner) return;
-
-  scanner = new Html5Qrcode('reader');
-
+  if(!['admin','gate'].includes(role)){say('scanInfo','Authorised staff sign-in required.');return}
+  if(scanner)return;
+  scanner=new Html5Qrcode('reader');
   try{
-    await scanner.start(
-      {facingMode:'environment'},
-      {
-        fps:12,
-        qrbox:{width:240,height:240}
-      },
-      async decodedText=>{
-        await stopScan();
-        await handleQr(decodedText);
-      },
-      ()=>{}
-    );
-
+    await scanner.start({facingMode:'environment'},{fps:12,qrbox:{width:240,height:240}},async decodedText=>{
+      await stopScan();await handleQr(decodedText);
+    },()=>{});
     say('scanInfo','Camera active. Scan an electronic invitation.');
   }catch(error){
-    scanner = null;
-
-    say(
-      'scanInfo',
-      'Camera could not start. Check camera permission and use HTTPS.'
-    );
+    scanner=null;say('scanInfo','Camera could not start. Check camera permission and use HTTPS.');
   }
 }
-
 async function stopScan(){
-  if(!scanner) return;
-
-  try{
-    if(scanner.isScanning){
-      await scanner.stop();
-    }
-    await scanner.clear();
-  }catch(error){
-    console.warn(error);
-  }
-
-  scanner = null;
+  if(!scanner)return;
+  try{if(scanner.isScanning)await scanner.stop();await scanner.clear()}catch(error){console.warn(error)}
+  scanner=null;
 }
-
 async function handleQr(raw){
-  let token = raw;
-
-  try{
-    const url = new URL(raw);
-    token = url.searchParams.get('invite') || raw;
-  }catch(error){
-    // QR may contain the invitation token directly.
+  let token=raw;
+  try{const url=new URL(raw);token=url.searchParams.get('invite')||raw}catch(error){}
+  if(!token||token.length<20){
+    showGateMessage('invalid','INVALID QR','This does not appear to be a valid electronic invitation.');return;
   }
-
-  if(!token || token.length < 20){
-    showGateMessage(
-      'invalid',
-      'INVALID QR',
-      'This does not appear to be a valid electronic invitation.'
-    );
-    return;
-  }
-
   await verifyInvitation(token);
 }
-
 function showGateMessage(type,title,detail){
-  $('gateResult').innerHTML = `
-    <div class="result ${type}">
-      <div style="font-size:23px">${escapeHtml(title)}</div>
-      <div style="font-size:14px;font-weight:500;margin-top:7px">
-        ${escapeHtml(detail)}
-      </div>
-    </div>
-  `;
+  $('gateResult').innerHTML=`<div class="result ${type}"><div style="font-size:23px">${escapeHtml(title)}</div><div style="font-size:14px;font-weight:500;margin-top:7px">${escapeHtml(detail)}</div></div>`;
 }
-
 async function verifyInvitation(token){
   if(!['admin','gate'].includes(role)){
-    showGateMessage(
-      'invalid',
-      'STAFF SIGN-IN REQUIRED',
-      'Sign in with an authorised staff account.'
-    );
-    return;
+    showGateMessage('invalid','STAFF SIGN-IN REQUIRED','Sign in with an authorised staff account.');return;
   }
-
-  currentGateCard = null;
-  $('gateResult').innerHTML = '';
-  say('scanInfo','Checking invitation...');
-
-  const {data,error} = await sb.rpc(
-    'get_gate_invitation',
-    {p_code:token}
-  );
-
-  if(error){
-    showGateMessage('invalid','VERIFICATION FAILED',error.message);
-    return;
+  currentGateCard=null;$('gateResult').innerHTML='';say('scanInfo','Checking invitation...');
+  const {data,error}=await sb.rpc('get_gate_invitation',{p_code:token});
+  if(error){showGateMessage('invalid','VERIFICATION FAILED',error.message);return}
+  if(!data||!data.invitation_id){
+    showGateMessage('invalid','INVALID INVITATION','This electronic invitation is not registered.');return;
   }
-
-  if(!data || !data.invitation_id){
-    showGateMessage(
-      'invalid',
-      'INVALID INVITATION',
-      'This electronic invitation is not registered.'
-    );
-    return;
-  }
-
-  currentGateCard = data;
-  say('scanInfo','Invitation verified.');
-
-  renderCardAdmission(data);
+  currentGateCard=data;say('scanInfo','Invitation verified.');renderCardAdmission(data);
 }
-
 function renderCardAdmission(data){
-  const limit = Number(data.admission_limit || 1);
-  const admitted = Number(data.admitted_count || 0);
-  const remaining = Number(data.remaining || 0);
-
-  const status = admissionStatus(data.card_status);
-
-  const history = Array.isArray(data.admissions)
-    ? data.admissions
-    : [];
-
-  let historyHtml = '';
-
-  if(history.length){
-    historyHtml = `
-      <div class="history">
-        <strong>Admission history</strong>
-        ${history.map(item=>`
-          <div>
-            Admission ${escapeHtml(item.admission_number)}
-            · ${escapeHtml(
-              item.admitted_at
-                ? new Date(item.admitted_at).toLocaleString()
-                : ''
-            )}
-          </div>
-        `).join('')}
-      </div>
-    `;
-  }else{
-    historyHtml = `
-      <p class="muted">No admission has been recorded yet.</p>
-    `;
-  }
-
-  const canAdmitOne = remaining >= 1;
-  const canAdmitTwo = remaining >= 2;
-
-  $('gateResult').innerHTML = `
-    <div class="guest">
-      <h2 style="margin:5px 0">
-        ${escapeHtml(data.display_name)}
-      </h2>
-
-      <p class="muted">
-        ${data.type === 'couple' ? 'COUPLE INVITATION' : 'SINGLE INVITATION'}
-      </p>
-
-      <div class="result ${
-        remaining === 0 ? 'warning' :
-        admitted > 0 ? 'warning' : 'valid'
-      }">
-        <div>${escapeHtml(status)}</div>
-        <div style="font-size:15px;margin-top:8px">
-          Admitted: ${admitted} / ${limit}
-        </div>
-        <div style="font-size:15px">
-          Remaining: ${remaining}
-        </div>
-      </div>
-
-      ${historyHtml}
-
-      <div class="guest-actions">
-        <button
-          class="green"
-          ${canAdmitOne ? '' : 'disabled'}
-          onclick="admitCardPeople(1)"
-        >
-          Admit 1
-        </button>
-
-        <button
-          class="green"
-          ${canAdmitTwo ? '' : 'disabled'}
-          onclick="admitCardPeople(2)"
-        >
-          Admit 2
-        </button>
-
-        <button
-          class="secondary"
-          onclick="refreshCurrentCard()"
-        >
-          Refresh status
-        </button>
-      </div>
+  const limit=Number(data.admission_limit||1),admitted=Number(data.admitted_count||0),remaining=Number(data.remaining||0);
+  const history=Array.isArray(data.admissions)?data.admissions:[];
+  const historyHtml=history.length?`<div class="history"><strong>Admission history</strong>${history.map(item=>`<div>Admission ${escapeHtml(item.admission_number)} · ${escapeHtml(item.admitted_at?new Date(item.admitted_at).toLocaleString():'')}</div>`).join('')}</div>`:'<p class="muted">No admission has been recorded yet.</p>';
+  $('gateResult').innerHTML=`
+  <div class="guest">
+    <h2 style="margin:5px 0">${escapeHtml(data.display_name)}</h2>
+    <p class="muted">${data.type==='couple'?'COUPLE INVITATION':'SINGLE INVITATION'}</p>
+    <div class="result ${remaining===0?'warning':admitted>0?'warning':'valid'}">
+      <div>${escapeHtml(admissionStatus(data.card_status))}</div>
+      <div style="font-size:15px;margin-top:8px">Admitted: ${admitted} / ${limit}</div>
+      <div style="font-size:15px">Remaining: ${remaining}</div>
     </div>
-  `;
+    ${historyHtml}
+    <div class="guest-actions">
+      <button class="green" ${remaining>=1?'':'disabled'} onclick="admitCardPeople(1)">Admit 1</button>
+      <button class="green" ${remaining>=2?'':'disabled'} onclick="admitCardPeople(2)">Admit 2</button>
+      <button class="secondary" onclick="refreshCurrentCard()">Refresh status</button>
+    </div>
+  </div>`;
 }
-
 async function admitCardPeople(count){
-  if(!currentGateCard || !['admin','gate'].includes(role)){
-    showGateMessage(
-      'invalid',
-      'NO VERIFIED CARD',
-      'Scan an invitation first.'
-    );
-    return;
+  if(!currentGateCard||!['admin','gate'].includes(role)){
+    showGateMessage('invalid','NO VERIFIED CARD','Scan an invitation first.');return;
   }
-
-  const remaining = Number(currentGateCard.remaining || 0);
-
-  if(count > remaining){
-    showGateMessage(
-      'warning',
-      'NOT ENOUGH PLACES',
-      `Only ${remaining} admission(s) remain.`
-    );
-    return;
-  }
-
-  const invitationId = currentGateCard.invitation_id;
-
-  const buttons = $('gateResult').querySelectorAll('button');
-  buttons.forEach(button=>button.disabled = true);
-
+  const remaining=Number(currentGateCard.remaining||0);
+  if(count>remaining){showGateMessage('warning','NOT ENOUGH PLACES',`Only ${remaining} admission(s) remain.`);return}
+  const invitationId=currentGateCard.invitation_id;
+  $('gateResult').querySelectorAll('button').forEach(button=>button.disabled=true);
   say('scanInfo','Recording admission...');
-
-  const {data,error} = await sb.rpc('admit_invitation',{
-    p_invitation_id:invitationId,
-    p_count:count,
-    p_device_label:navigator.userAgent.slice(0,100)
+  const {error}=await sb.rpc('admit_invitation',{
+    p_invitation_id:invitationId,p_count:count,p_device_label:navigator.userAgent.slice(0,100)
   });
-
-  if(error){
-    showGateMessage('invalid','ADMISSION NOT RECORDED',error.message);
-    await refreshCurrentCard();
-    return;
-  }
-
-  say(
-    'scanInfo',
-    `Successfully recorded ${count} admission(s).`
-  );
-
+  if(error){showGateMessage('invalid','ADMISSION NOT RECORDED',error.message);await refreshCurrentCard();return}
+  say('scanInfo',`Successfully recorded ${count} admission(s).`);
   await refreshCurrentCard();
 }
-
 async function refreshCurrentCard(){
-  if(!currentGateCard) return;
-
-  const code = currentGateCard.invitation_code;
-
+  if(!currentGateCard)return;
+  const code=currentGateCard.invitation_code;
+  if(!code){showGateMessage('warning','REFRESH UNAVAILABLE','Please scan the invitation again to check its latest status.');return}
   await verifyInvitation(code);
 }
 
-/* =======================================================
-   CREATE INVITATION
-======================================================= */
-
+/* CREATE INVITATION */
 async function createInvitation(){
-  if(role !== 'admin' || !eventRow) return;
-
-  const type = $('inviteType').value;
-  const displayName = $('displayName').value.trim();
-
-  if(displayName.length < 2){
-    say('createMsg','Enter the invitation display name.');
-    return;
-  }
-
-  $('createButton').disabled = true;
-  say('createMsg','Creating invitation...');
-
-  const {data,error} = await sb.rpc('admin_create_card',{
-    p_event_id:eventRow.id,
-    p_type:type,
-    p_display_name:displayName
-  });
-
-  $('createButton').disabled = false;
-
-  if(error){
-    say('createMsg',error.message);
-    return;
-  }
-
-  if(!data || !data.invitation_id){
-    say('createMsg','The database did not return the new invitation.');
-    return;
-  }
-
-  $('displayName').value = '';
-
-  say('createMsg','Electronic invitation created successfully.');
-
-  await loadGuests();
-  await showInvitationCard(data.invitation_id);
+  if(role!=='admin'||!eventRow)return;
+  const type=$('inviteType').value,displayName=$('displayName').value.trim();
+  if(displayName.length<2){say('createMsg','Enter the invitation display name.');return}
+  $('createButton').disabled=true;say('createMsg','Creating invitation...');
+  const {data,error}=await sb.rpc('admin_create_card',{p_event_id:eventRow.id,p_type:type,p_display_name:displayName});
+  $('createButton').disabled=false;
+  if(error){say('createMsg',error.message);return}
+  if(!data||!data.invitation_id){say('createMsg','The database did not return the new invitation.');return}
+  $('displayName').value='';say('createMsg','Electronic invitation created successfully.');
+  await loadGuests();await showInvitationCard(data.invitation_id);
 }
 
-/* =======================================================
-   EXCEL AND CSV IMPORT
-======================================================= */
-
+/* FLEXIBLE FILE IMPORT */
+function cleanName(value){
+  return String(value??'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+}
 function normaliseHeader(value){
-  return String(value || '')
-    .trim()
-    .toLowerCase()
-    .replace(/[\s-]+/g,'_');
+  return String(value??'').toLowerCase().trim()
+    .replace(/[\u00a0\s\-./\\]+/g,'_')
+    .replace(/[()[\]{}:]/g,'')
+    .replace(/_+/g,'_')
+    .replace(/^_|_$/g,'');
 }
-
 function normaliseType(value){
-  const type = String(value || '').trim().toLowerCase();
-
-  if(type === 'single' || type === 's') return 'single';
-  if(type === 'couple' || type === 'c') return 'couple';
-
-  return type;
+  const v=String(value??'').trim().toLowerCase().replace(/[._-]/g,' ');
+  if(['s','single','single guest','individual','one','1','1 person','individual guest'].includes(v))return 'single';
+  if(['d','c','couple','double','two','2','2 people','pair','duo','mr and mrs'].includes(v))return 'couple';
+  if(v.includes('couple')||v.includes('double')||v.includes('pair'))return 'couple';
+  if(v.includes('single')||v.includes('individual'))return 'single';
+  return '';
 }
-
+const NAME_HEADERS=[
+  'display_name','guest_name','full_name','name','guest','invitee','recipient',
+  'invitation_name','guest_names','person_name','contact_name','attendee',
+  'member_name','customer_name','jina','majina','majina_yote','jina_la_mgeni'
+];
+const TYPE_HEADERS=[
+  'type','invitation_type','guest_type','category','guest_category','invite_type',
+  'invitation_category','class','group','code','guest_code','status_type',
+  'aina','aina_ya_mwaliko','kundi'
+];
+const CAPACITY_HEADERS=['capacity','admission_limit','number_of_guests','guest_count','people','persons','pax','人数'];
+function findHeaderIndex(headers,aliases){
+  return headers.findIndex(h=>aliases.includes(h));
+}
+function cleanRowsFromSheet(sheet,sheetName){
+  const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:false,blankrows:false});
+  if(!matrix.length)return {records:[],issues:[],sheetName,ignored:0};
+  let headerRow=-1,nameIndex=-1,typeIndex=-1,capacityIndex=-1;
+  const scanLimit=Math.min(matrix.length,20);
+  for(let r=0;r<scanLimit;r++){
+    const headers=matrix[r].map(normaliseHeader);
+    const ni=findHeaderIndex(headers,NAME_HEADERS);
+    if(ni>=0){
+      headerRow=r;nameIndex=ni;
+      typeIndex=findHeaderIndex(headers,TYPE_HEADERS);
+      capacityIndex=findHeaderIndex(headers,CAPACITY_HEADERS);
+      break;
+    }
+  }
+  const records=[],issues=[];
+  let ignored=0;
+  if(headerRow<0){
+    issues.push(`${sheetName}: Could not identify a guest-name heading in the first 20 rows. Rename the name column to Name, Guest Name or Full Name and try again.`);
+    return {records,issues,sheetName,ignored};
+  }
+  for(let r=headerRow+1;r<matrix.length;r++){
+    const row=matrix[r]||[];
+    if(row.every(v=>String(v??'').trim()==='')){ignored++;continue}
+    const name=cleanName(row[nameIndex]);
+    if(!name){issues.push(`${sheetName}, row ${r+1}: guest name is blank.`);continue}
+    let type='';
+    if(typeIndex>=0)type=normaliseType(row[typeIndex]);
+    if(!type&&capacityIndex>=0){
+      const cap=String(row[capacityIndex]??'').trim();
+      if(['1','1.0'].includes(cap))type='single';
+      if(['2','2.0'].includes(cap))type='couple';
+    }
+    if(!type){
+      issues.push(`${sheetName}, row ${r+1}: invitation type is missing or unclear for "${name}". Use S/single or D/couple in a Type or Category column.`);
+      continue;
+    }
+    records.push({type,display_name:name,_source:`${sheetName}, row ${r+1}`});
+  }
+  return {records,issues,sheetName,ignored};
+}
+function duplicateKey(name){
+  return cleanName(name).toLocaleLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]/g,'');
+}
+function existingGuestKeys(){
+  return new Set(guestCache.map(g=>duplicateKey(g.display_name)).filter(Boolean));
+}
 function downloadTemplate(){
-  const rows = [
-    ['type','display_name'],
-    ['single','John Peter'],
-    ['couple','Mr & Mrs Jonathan']
+  const rows=[
+    ['Name','Category'],
+    ['John Peter','S'],
+    ['Mr & Mrs Jonathan','D'],
+    ['Theresa Chanzi','S']
   ];
-
-  const sheet = XLSX.utils.aoa_to_sheet(rows);
-  const book = XLSX.utils.book_new();
-
+  const sheet=XLSX.utils.aoa_to_sheet(rows),book=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(book,sheet,'Guest List');
-
-  XLSX.writeFile(book,'Wedding_Invitation_Template.xlsx');
+  XLSX.writeFile(book,'Wedding_Guest_List_Template.xlsx');
 }
-
 async function previewImport(){
-  if(role !== 'admin') return;
-
-  const file = $('guestFile').files[0];
-
-  if(!file){
-    say('importMsg','Choose an Excel or CSV file first.');
-    return;
-  }
-
-  pendingImport = null;
+  if(role!=='admin')return;
+  const file=$('guestFile').files[0];
+  if(!file){say('importMsg','Choose a guest list file first.');return}
+  pendingImport=null;
   $('confirmImportButton').classList.add('hidden');
-  $('importPreview').innerHTML = '';
-
+  $('importPreview').innerHTML='';
+  $('previewImportButton').disabled=true;
+  say('importMsg','Analysing file and checking the invitation register...');
   try{
-    const buffer = await file.arrayBuffer();
-
-    const workbook = XLSX.read(buffer,{
-      type:'array',
-      cellDates:false
-    });
-
-    const sheetName = workbook.SheetNames[0];
-
-    if(!sheetName){
-      say('importMsg','The selected file has no worksheet.');
+    await loadGuests();
+    const ext=(file.name.split('.').pop()||'').toLowerCase();
+    let workbook;
+    if(ext==='json'){
+      const parsed=JSON.parse(await file.text());
+      let arr=Array.isArray(parsed)?parsed:(parsed.guests||parsed.data||parsed.rows||[]);
+      if(!Array.isArray(arr)||!arr.length)throw new Error('JSON file must contain an array of guest records.');
+      const keys=Object.keys(arr[0]||{});
+      const aoa=[keys,...arr.map(obj=>keys.map(k=>obj[k]??''))];
+      const sheet=XLSX.utils.aoa_to_sheet(aoa);
+      workbook=XLSX.utils.book_new();XLSX.utils.book_append_sheet(workbook,sheet,'JSON Guest List');
+    }else{
+      const buffer=await file.arrayBuffer();
+      workbook=XLSX.read(buffer,{type:'array',cellDates:false});
+    }
+    if(!workbook.SheetNames?.length)throw new Error('No worksheets or readable guest records were found.');
+    let allRecords=[],allIssues=[],sheetSummaries=[];
+    for(const sheetName of workbook.SheetNames){
+      const result=cleanRowsFromSheet(workbook.Sheets[sheetName],sheetName);
+      allRecords=allRecords.concat(result.records);
+      allIssues=allIssues.concat(result.issues);
+      sheetSummaries.push(`${sheetName}: ${result.records.length} recognised record(s)`);
+    }
+    if(!allRecords.length){
+      $('importPreview').innerHTML=`<div class="result invalid">No usable guest records were identified.<div class="import-summary">${allIssues.slice(0,20).map(x=>`<div>${escapeHtml(x)}</div>`).join('')}</div></div>`;
+      say('importMsg','No invitations were imported. Correct the file headings or data and try again.');
       return;
     }
-
-    const rows = XLSX.utils.sheet_to_json(
-      workbook.Sheets[sheetName],
-      {
-        header:1,
-        defval:'',
-        raw:false,
-        blankrows:false
-      }
-    );
-
-    if(rows.length < 2){
-      say('importMsg','The file has no invitation records.');
-      return;
+    const seenFile=new Set(),seenExisting=existingGuestKeys();
+    const clean=[],duplicates=[],withinFile=[];
+    for(const rec of allRecords){
+      const key=duplicateKey(rec.display_name);
+      if(!key){allIssues.push(`${rec._source}: guest name could not be cleaned.`);continue}
+      if(seenFile.has(key)){withinFile.push(rec);continue}
+      seenFile.add(key);
+      if(seenExisting.has(key)){duplicates.push(rec);continue}
+      clean.push({type:rec.type,display_name:rec.display_name});
     }
-
-    const headers = rows[0].map(normaliseHeader);
-
-    const typeIndex = headers.indexOf('type');
-
-    // Accept guest1 as an older column heading too.
-    let nameIndex = headers.indexOf('display_name');
-
-    if(nameIndex < 0){
-      nameIndex = headers.indexOf('guest1');
-    }
-
-    if(typeIndex < 0 || nameIndex < 0){
-      say(
-        'importMsg',
-        'Required headings: type, display_name. The older guest1 heading is also accepted.'
-      );
-      return;
-    }
-
-    const validRows = [];
-    const errors = [];
-
-    for(let i=1;i<rows.length;i++){
-      const row = rows[i];
-
-      if(!row || row.every(value=>String(value).trim()==='')){
-        continue;
-      }
-
-      const type = normaliseType(row[typeIndex]);
-      const displayName = String(row[nameIndex] || '').trim();
-
-      if(!['single','couple'].includes(type)){
-        errors.push(`Row ${i+1}: type must be single or couple.`);
-        continue;
-      }
-
-      if(displayName.length < 2){
-        errors.push(`Row ${i+1}: display name is missing.`);
-        continue;
-      }
-
-      validRows.push({
-        type,
-        display_name:displayName
-      });
-    }
-
-    if(errors.length){
-      $('importPreview').innerHTML = `
-        <div class="result invalid">
-          <strong>Import cannot proceed</strong>
-          <p>${errors.length} issue(s) found.</p>
-          <div style="text-align:left;font-weight:400">
-            ${errors.slice(0,30).map(x=>`
-              <div>${escapeHtml(x)}</div>
-            `).join('')}
-          </div>
+    pendingImport=clean;
+    const singles=clean.filter(x=>x.type==='single').length;
+    const couples=clean.filter(x=>x.type==='couple').length;
+    const issueHtml=allIssues.length?`<div class="import-summary"><strong>Rows requiring attention (${allIssues.length})</strong>${allIssues.slice(0,20).map(x=>`<div>${escapeHtml(x)}</div>`).join('')}${allIssues.length>20?`<div>And ${allIssues.length-20} more issue(s).</div>`:''}</div>`:'';
+    const dupHtml=(duplicates.length||withinFile.length)?`<div class="import-summary"><strong>Duplicates skipped</strong><div>${duplicates.length} name(s) already exist in the invitation register.</div><div>${withinFile.length} repeated name(s) appeared more than once in this file.</div><div>Duplicates will not be overwritten.</div></div>`:'';
+    $('importPreview').innerHTML=`
+      <div class="result ${clean.length?'valid':'warning'}">
+        <div style="font-size:28px">${clean.length}</div>
+        <div>New invitations ready to import</div>
+        <p class="muted">${singles} single · ${couples} couple</p>
+        <div class="import-summary">
+          <div><strong>File:</strong> ${escapeHtml(file.name)}</div>
+          <div><strong>Worksheets analysed:</strong> ${workbook.SheetNames.length}</div>
+          ${sheetSummaries.map(s=>`<div>${escapeHtml(s)}</div>`).join('')}
+          <div><strong>Valid source records:</strong> ${allRecords.length}</div>
+          <div><strong>Duplicates in existing register:</strong> ${duplicates.length}</div>
+          <div><strong>Repeated in uploaded file:</strong> ${withinFile.length}</div>
+          <div><strong>Rows needing correction:</strong> ${allIssues.length}</div>
         </div>
-      `;
-
-      say('importMsg','Correct the spreadsheet and preview it again.');
-      return;
-    }
-
-    if(!validRows.length){
-      say('importMsg','No valid invitation records found.');
-      return;
-    }
-
-    pendingImport = validRows;
-
-    const singles = validRows.filter(x=>x.type === 'single').length;
-    const couples = validRows.filter(x=>x.type === 'couple').length;
-
-    $('importPreview').innerHTML = `
-      <div class="result valid">
-        <div style="font-size:25px">${validRows.length}</div>
-        <div>Invitations ready for import</div>
-        <p class="muted">
-          ${singles} single invitations · ${couples} couple invitations
-        </p>
-        <p class="muted">
-          All rows passed validation. No records have been saved yet.
-        </p>
-      </div>
-    `;
-
-    $('confirmImportButton').classList.remove('hidden');
-
-    say('importMsg','Review the summary and confirm to save.');
-
+        ${dupHtml}${issueHtml}
+        <p class="muted">No invitations have been saved yet. Only the clean, new records will be submitted.</p>
+      </div>`;
+    if(clean.length)$('confirmImportButton').classList.remove('hidden');
+    say('importMsg',clean.length?'Review the results above, then confirm the import.':'No new invitations are ready. Check the issues and duplicates above.');
   }catch(error){
-    pendingImport = null;
-    say('importMsg','Could not read this file: ' + error.message);
+    pendingImport=null;
+    $('importPreview').innerHTML=`<div class="result invalid">${escapeHtml(error.message||'Unable to read this file.')}</div>`;
+    say('importMsg','File analysis failed. Check that the file is a valid Excel, CSV, TSV, TXT, JSON or ODS file.');
+  }finally{
+    $('previewImportButton').disabled=false;
   }
 }
-
 async function confirmImport(){
-  if(role !== 'admin' || !pendingImport?.length) return;
-
-  $('confirmImportButton').disabled = true;
-  $('previewImportButton').disabled = true;
-
+  if(role!=='admin'||!pendingImport?.length)return;
+  $('confirmImportButton').disabled=true;$('previewImportButton').disabled=true;
   say('importMsg','Importing invitations. Please wait...');
-
-  const {data,error} = await sb.rpc('admin_import_cards',{
-    p_event_id:eventRow.id,
-    p_rows:pendingImport
-  });
-
-  $('confirmImportButton').disabled = false;
-  $('previewImportButton').disabled = false;
-
-  if(error){
-    say('importMsg','Import failed: ' + error.message);
-    return;
-  }
-
-  const count = data?.imported_count ?? 0;
-
-  say(
-    'importMsg',
-    `Successfully imported ${count} electronic invitation(s).`
-  );
-
-  pendingImport = null;
-
-  $('guestFile').value = '';
-  $('importPreview').innerHTML = '';
+  const rowsToImport=pendingImport.map(x=>({type:x.type,display_name:x.display_name}));
+  const {data,error}=await sb.rpc('admin_import_cards',{p_event_id:eventRow.id,p_rows:rowsToImport});
+  $('confirmImportButton').disabled=false;$('previewImportButton').disabled=false;
+  if(error){say('importMsg','Import failed: '+error.message);return}
+  let count=0;
+  if(typeof data==='number')count=data;
+  else if(Array.isArray(data))count=data.length;
+  else if(data&&typeof data==='object')count=Number(data.imported_count??data.count??data.inserted_count??0);
+  say('importMsg',`Import request completed. Database reported ${count||'an unspecified number of'} imported invitation(s). Refreshing the register.`);
+  pendingImport=null;
+  $('guestFile').value='';$('importPreview').innerHTML='';
   $('confirmImportButton').classList.add('hidden');
-
   await loadGuests();
 }
 
-/* =======================================================
-   ADMIN INVITATION REGISTER
-======================================================= */
-
+/* INVITATION REGISTER */
 async function loadGuests(){
-  if(role !== 'admin' || !eventRow) return;
-
-  say('importMsg','Loading invitation register...');
-
-  const {data,error} = await sb.rpc('admin_list_cards',{
-    p_event_id:eventRow.id
-  });
-
-  if(error){
-    $('guestTable').textContent = error.message;
-    say('importMsg','Could not load invitation register.');
-    return;
-  }
-
-  guestCache = Array.isArray(data) ? data : [];
-
+  if(role!=='admin'||!eventRow)return;
+  const {data,error}=await sb.rpc('admin_list_cards',{p_event_id:eventRow.id});
+  if(error){$('guestTable').textContent=error.message;say('importMsg','Could not load invitation register.');return}
+  guestCache=Array.isArray(data)?data:[];
   if(!guestCache.length){
-    $('guestTable').innerHTML =
-      '<p class="muted">No invitations registered yet.</p>';
+    $('guestTable').innerHTML='<p class="muted">No invitations registered yet.</p>';
   }else{
-    $('guestTable').innerHTML = `
-      <table>
-        <thead>
-          <tr>
-            <th>Display name</th>
-            <th>Type</th>
-            <th>Admitted</th>
-            <th>Remaining</th>
-            <th>Status</th>
-            <th>Card</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${guestCache.map(card=>`
-            <tr>
-              <td>${escapeHtml(card.display_name)}</td>
-              <td>${escapeHtml(card.type)}</td>
-              <td>
-                ${Number(card.admitted_count || 0)}
-                /
-                ${Number(card.admission_limit || 1)}
-              </td>
-              <td>${Number(card.remaining || 0)}</td>
-              <td class="status">
-                ${escapeHtml(admissionStatus(card.status))}
-              </td>
-              <td>
-                <button
-                  class="secondary"
-                  onclick="showInvitationCard('${card.invitation_id}')"
-                >
-                  View
-                </button>
-              </td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    `;
+    $('guestTable').innerHTML=`
+    <table><thead><tr><th>Display name</th><th>Type</th><th>Admitted</th><th>Remaining</th><th>Status</th><th>Card</th></tr></thead>
+    <tbody>${guestCache.map(card=>`
+      <tr>
+        <td>${escapeHtml(card.display_name)}</td>
+        <td>${escapeHtml(card.type)}</td>
+        <td>${Number(card.admitted_count||0)} / ${Number(card.admission_limit||1)}</td>
+        <td>${Number(card.remaining||0)}</td>
+        <td class="status">${escapeHtml(admissionStatus(card.status))}</td>
+        <td><button class="secondary" onclick="showInvitationCard('${escapeHtml(card.invitation_id)}')">View</button></td>
+      </tr>`).join('')}
+    </tbody></table>`;
   }
-
-  $('electronicSelect').innerHTML =
-    '<option value="">Select invitation</option>' +
-    guestCache.map(card=>`
-      <option value="${card.invitation_id}">
-        ${escapeHtml(card.display_name)}
-      </option>
-    `).join('');
-
+  $('electronicSelect').innerHTML='<option value="">Select invitation</option>'+
+    guestCache.map(card=>`<option value="${escapeHtml(card.invitation_id)}">${escapeHtml(card.display_name)}</option>`).join('');
   say('importMsg',`${guestCache.length} invitation card(s) registered.`);
 }
 
-/* =======================================================
-   ATTENDANCE EXPORT
-======================================================= */
-
+/* ATTENDANCE EXPORT */
 function downloadAttendance(){
-  if(role !== 'admin') return;
-
-  if(!guestCache.length){
-    say('importMsg','No invitation records available.');
-    return;
-  }
-
-  const rows = [[
-    'Display name',
-    'Invitation type',
-    'Admission capacity',
-    'Admitted count',
-    'Remaining',
-    'Status',
-    'Admission number',
-    'Admission time',
-    'Staff user',
-    'Device'
-  ]];
-
+  if(role!=='admin')return;
+  if(!guestCache.length){say('importMsg','No invitation records available.');return}
+  const rows=[['Display name','Invitation type','Admission capacity','Admitted count','Remaining','Status','Admission number','Admission time','Staff user','Device']];
   guestCache.forEach(card=>{
-    const history = Array.isArray(card.admissions)
-      ? card.admissions
-      : [];
-
+    const history=Array.isArray(card.admissions)?card.admissions:[];
     if(!history.length){
-      rows.push([
-        card.display_name,
-        card.type,
-        card.admission_limit,
-        card.admitted_count,
-        card.remaining,
-        card.status,
-        '',
-        '',
-        '',
-        ''
-      ]);
-    }else{
-      history.forEach(item=>{
-        rows.push([
-          card.display_name,
-          card.type,
-          card.admission_limit,
-          card.admitted_count,
-          card.remaining,
-          card.status,
-          item.admission_number,
-          item.admitted_at || '',
-          item.admitted_by || '',
-          item.device_label || ''
-        ]);
-      });
-    }
+      rows.push([card.display_name,card.type,card.admission_limit,card.admitted_count,card.remaining,card.status,'','','','']);
+    }else history.forEach(item=>{
+      rows.push([card.display_name,card.type,card.admission_limit,card.admitted_count,card.remaining,card.status,item.admission_number,item.admitted_at||'',item.admitted_by||'',item.device_label||'']);
+    });
   });
-
-  const csv = rows.map(row=>
-    row.map(value=>
-      '"' + String(value ?? '').replace(/"/g,'""') + '"'
-    ).join(',')
-  ).join('\r\n');
-
-  const blob = new Blob(
-    ['\uFEFF',csv],
-    {type:'text/csv;charset=utf-8;'}
-  );
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-
-  a.href = url;
-  a.download = 'Wedding_Attendance_Report.csv';
-  a.click();
-
-  URL.revokeObjectURL(url);
+  const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='Wedding_Attendance_Report.csv';a.click();URL.revokeObjectURL(url);
 }
 
-/* =======================================================
-   ELECTRONIC INVITATION CARD
-======================================================= */
-
+/* ELECTRONIC INVITATION CARD */
 async function previewElectronic(){
-  const id = $('electronicSelect').value;
-
-  if(!id){
-    say('createMsg','Select an invitation first.');
-    return;
-  }
-
+  const id=$('electronicSelect').value;
+  if(!id){say('createMsg','Select an invitation first.');return}
   await showInvitationCard(id);
 }
-
 async function showInvitationCard(invitationId){
-  if(role !== 'admin') return;
-
-  let card = guestCache.find(
-    item=>item.invitation_id === invitationId
-  );
-
-  if(!card){
-    await loadGuests();
-
-    card = guestCache.find(
-      item=>item.invitation_id === invitationId
-    );
-  }
-
-  if(!card){
-    say('createMsg','Invitation could not be found.');
-    return;
-  }
-
-  const invitationUrl =
-    location.origin +
-    location.pathname +
-    '?invite=' +
-    encodeURIComponent(card.invitation_code);
-
-  const capacity = Number(card.admission_limit || 1);
-
-  $('electronicCard').innerHTML = `
-    <div class="invite">
-
-      <div class="small">TOGETHER WITH THEIR FAMILIES</div>
-
-      <div style="font-size:13px;margin-top:20px">
-        JOYFULLY INVITE YOU TO CELEBRATE THE WEDDING OF
-      </div>
-
-      <div class="names">
-        Alfred F. Mhina<br>
-        &<br>
-        Theresia P. Marcel
-      </div>
-
-      <div class="guestname">
-        ${escapeHtml(card.display_name)}
-      </div>
-
-      <div style="font-size:17px;margin:18px">
-        5 DECEMBER 2026
-      </div>
-
-      <div class="details">
-        <strong>WEDDING CEREMONY</strong><br>
-        Ukombozi Church<br>
-        Tegeta Skanka<br><br>
-
-        <strong>WEDDING CELEBRATIONS</strong><br>
-        BANORA LTD Hall<br>
-        Survey Mlalakuwa<br>
-        Opposite Mlimani City Village<br>
-        Dar es Salaam
-      </div>
-
-      <div id="electronicQr" class="qr"></div>
-
-      <div class="small">
-        YOUR PERSONAL INVITATION<br>
-        PLEASE PRESENT AT THE ENTRANCE
-      </div>
-
-      <p style="font:12px system-ui;margin-top:15px">
-        Invitation capacity: ${capacity} person(s)
-      </p>
+  if(role!=='admin')return;
+  let card=guestCache.find(item=>item.invitation_id===invitationId);
+  if(!card){await loadGuests();card=guestCache.find(item=>item.invitation_id===invitationId)}
+  if(!card){say('createMsg','Invitation could not be found.');return}
+  const invitationUrl=location.origin+location.pathname+'?invite='+encodeURIComponent(card.invitation_code);
+  const capacity=Number(card.admission_limit||1);
+  $('electronicCard').innerHTML=`
+  <div class="invite">
+    <div class="small">TOGETHER WITH THEIR FAMILIES</div>
+    <div style="font-size:13px;margin-top:20px">JOYFULLY INVITE YOU TO CELEBRATE THE WEDDING OF</div>
+    <div class="names">Alfred F. Mhina<br>&<br>Theresia P. Marcel</div>
+    <div class="guestname">${escapeHtml(card.display_name)}</div>
+    <div style="font-size:17px;margin:18px">5 DECEMBER 2026</div>
+    <div class="details">
+      <strong>WEDDING CEREMONY</strong><br>Ukombozi Church<br>Tegeta Skanka<br><br>
+      <strong>WEDDING CELEBRATIONS</strong><br>BANORA LTD Hall<br>Survey Mlalakuwa<br>Opposite Mlimani City Village<br>Dar es Salaam
     </div>
-
-    <div style="text-align:center">
-      <button onclick="window.print()">Print / Save invitation</button>
-    </div>
-  `;
-
-  new QRCode($('electronicQr'),{
-    text:invitationUrl,
-    width:170,
-    height:170,
-    correctLevel:QRCode.CorrectLevel.H
-  });
-
-  $('electronicCard').scrollIntoView({
-    behavior:'smooth',
-    block:'start'
-  });
+    <div id="electronicQr" class="qr"></div>
+    <div class="small">YOUR PERSONAL INVITATION<br>PLEASE PRESENT AT THE ENTRANCE</div>
+    <p style="font:12px system-ui;margin-top:15px">Invitation capacity: ${capacity} person(s)</p>
+  </div>
+  <div style="text-align:center"><button onclick="window.print()">Print / Save invitation</button></div>`;
+  new QRCode($('electronicQr'),{text:invitationUrl,width:170,height:170,correctLevel:QRCode.CorrectLevel.H});
+  $('electronicCard').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-/* =======================================================
-   START APPLICATION
-======================================================= */
-
+/* START APPLICATION */
 (async function boot(){
   try{
-    const {data,error} = await sb.auth.getSession();
-
-    if(error){
-      say('authMsg','Could not restore your session. Please sign in again.');
-      return;
-    }
-
-    if(data.session){
-      await initApp();
-    }
-
+    const {data,error}=await sb.auth.getSession();
+    if(error){say('authMsg','Could not restore your session. Please sign in again.');return}
+    if(data.session)await initApp();
   }catch(error){
-    say(
-      'authMsg',
-      'Connection problem. Check your internet connection and reload.'
-    );
+    say('authMsg','Connection problem. Check your internet connection and reload.');
   }
 })();
-
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('/sw.js')
-      .catch(error=>{
-        console.warn('Offline support unavailable:',error);
-      });
-  });
+  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(error=>console.warn('Offline support unavailable:',error)));
 }
 </script>
-
 </body>
 </html>
