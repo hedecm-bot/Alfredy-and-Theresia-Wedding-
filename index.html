@@ -54,10 +54,72 @@ th{background:#f5f7f8}
 .history{text-align:left;font-size:13px;font-weight:400;margin-top:12px}
 .history div{padding:7px 0;border-bottom:1px solid #e5e5e5}
 .import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}
+
+/* A5 PORTRAIT PDF PRINT LAYOUT */
+@page{
+ size:148mm 210mm;
+ margin:0;
+}
 @media print{
+ html,body{
+  width:148mm!important;
+  height:210mm!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#fff!important;
+ }
  body *{visibility:hidden!important}
- .invite,.invite *{visibility:visible!important}
- .invite{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #electronicCard{
+  position:static!important;
+  display:block!important;
+  width:148mm!important;
+  height:210mm!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+ }
+ #electronicCard .invite,
+ #electronicCard .invite *{
+  visibility:visible!important;
+ }
+ #electronicCard .invite{
+  position:fixed!important;
+  left:0!important;
+  top:0!important;
+  width:148mm!important;
+  height:210mm!important;
+  min-height:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:14mm 11mm!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  box-shadow:none!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+ }
+ #electronicCard>div:not(.invite){display:none!important}
+ #electronicCard .invite .names{font-size:27px!important}
+ #electronicCard .invite .guestname{
+  font-size:16px!important;
+  margin:12px 0!important;
+ }
+ #electronicCard .invite .details{
+  font-size:12px!important;
+  line-height:1.55!important;
+  margin:12px 0!important;
+ }
+ #electronicCard .invite .qr{margin:10px auto!important}
+ #electronicCard .invite .qr img,
+ #electronicCard .invite .qr canvas{
+  width:135px!important;
+  height:135px!important;
+ }
+ #electronicCard button{display:none!important}
 }
 @media(max-width:560px){
  .top h1{font-size:23px}
