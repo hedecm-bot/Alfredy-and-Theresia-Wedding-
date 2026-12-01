@@ -43,18 +43,95 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{text-align:left;padding:10px;border-bottom:1px solid #e6eaed}
 th{background:#f5f7f8}
 .status{font-size:12px;font-weight:750}
-.invite{max-width:430px;margin:18px auto;padding:28px 22px;text-align:center;background:var(--cream);border:1px solid #d8c29d;outline:5px solid #f1e8d8;font-family:Georgia,serif;color:#273744}
-.invite .names{font-size:27px;color:#8c6835;margin:18px 0}
-.invite .small{font:12px system-ui;letter-spacing:2px}
-.invite .guestname{font:17px system-ui;font-weight:700;margin:18px 0}
-.invite .details{font:14px system-ui;line-height:1.7;margin:18px 0}
-.qr{display:flex;justify-content:center;margin:18px}
+
+/* ELECTRONIC CARD DESIGN */
+.invite{
+ width:100%;
+ max-width:430px;
+ min-height:650px;
+ margin:18px auto;
+ padding:34px 24px 38px;
+ text-align:center;
+ background:#fff;
+ border:1px solid #d8c29d;
+ outline:0;
+ font-family:Georgia,"Times New Roman",serif;
+ color:#273744;
+ box-shadow:none;
+ position:relative;
+}
+.invite:before{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:1px solid #eadfc9;
+ pointer-events:none;
+}
+.invite .names{
+ font-size:30px;
+ line-height:1.28;
+ font-weight:400;
+ color:#927347;
+ margin:22px 0 20px;
+}
+.invite .small{
+ font:11px/1.8 system-ui,-apple-system,Segoe UI,sans-serif;
+ letter-spacing:2px;
+ color:#34424c;
+}
+.invite .guestname{
+ font:18px system-ui,-apple-system,Segoe UI,sans-serif;
+ font-weight:750;
+ color:#34424c;
+ margin:20px 0 18px;
+}
+.invite .details{
+ font:15px/1.85 system-ui,-apple-system,Segoe UI,sans-serif;
+ color:#35434d;
+ margin:20px 0 22px;
+}
+.invite .details strong{
+ font-size:14px;
+ font-weight:800;
+ color:#293944;
+}
+.invite .qr{
+ display:flex;
+ justify-content:center;
+ margin:20px auto 18px;
+}
+.invite .qr img,.invite .qr canvas{
+ display:block;
+ max-width:100%;
+ height:auto;
+}
 .foot{text-align:center;color:#68747d;font-size:12px;padding:20px}
 .history{text-align:left;font-size:13px;font-weight:400;margin-top:12px}
 .history div{padding:7px 0;border-bottom:1px solid #e5e5e5}
 .import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}
-@media print{body *{visibility:hidden!important}.invite,.invite *{visibility:visible!important}.invite{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;outline:0;box-shadow:none}}
-@media(max-width:560px){.top h1{font-size:23px}.guest-actions button{flex:1}}
+
+@media print{
+ body *{visibility:hidden!important}
+ .invite,.invite *{visibility:visible!important}
+ .invite{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  max-width:none;
+  margin:0;
+  outline:0;
+  box-shadow:none;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+ }
+}
+@media(max-width:560px){
+ .top h1{font-size:23px}
+ .guest-actions button{flex:1}
+ .invite{padding:30px 18px;min-height:620px}
+ .invite .names{font-size:27px}
+}
 </style>
 </head>
 
@@ -544,10 +621,7 @@ async function createInvitation(){
  await showInvitationCard(data.invitation_id);
 }
 
-/* FLEXIBLE IMPORT AND CLEANING
-   IMPORTANT: One invitation row = one display name.
-   There is no guest2 field anywhere in the import payload.
-*/
+/* FLEXIBLE IMPORT AND CLEANING */
 
 function cleanName(value){
  return String(value??'')
@@ -663,7 +737,6 @@ function cleanRowsFromSheet(sheet,sheetName){
  let capacityIndex=-1;
  let bestScore=0;
 
- /* Search first 30 rows for a likely heading row. */
  for(let r=0;r<Math.min(matrix.length,30);r++){
   const headers=matrix[r].map(normaliseHeader);
 
@@ -701,8 +774,6 @@ function cleanRowsFromSheet(sheet,sheetName){
   }else{
    const values=row.map(cleanName);
 
-   /* Find one likely invitation display name.
-      Do not combine separate columns into two guest names. */
    const possible=values.filter(v=>
     !normaliseType(v)&&looksLikePersonName(v)
    );
@@ -734,8 +805,6 @@ function cleanRowsFromSheet(sheet,sheetName){
    type=row.map(inferTypeFromText).find(Boolean)||inferTypeFromText(display);
   }
 
-  /* If the source does not identify capacity, do not silently
-     turn an uncertain record into a double invitation. */
   if(!type){
    issues.push(
     sheetName+', row '+(r+1)+': invitation type is unclear for "'+
@@ -767,8 +836,6 @@ function existingGuestKeys(){
   guestCache.map(g=>duplicateKey(g.display_name)).filter(Boolean)
  );
 }
-
-/* SIMPLE TWO-COLUMN TEMPLATE */
 
 function downloadTemplate(){
  const rows=[
@@ -898,9 +965,6 @@ async function previewImport(){
     continue;
    }
 
-   /* Exact database payload shape:
-      type + display_name.
-      No guest1. No guest2. */
    clean.push({
     type:rec.type,
     display_name:rec.display_name
@@ -987,7 +1051,7 @@ async function previewImport(){
  }
 }
 
-/* SEND THE CORRECT FIELDS TO SUPABASE */
+/* SEND IMPORT TO SUPABASE */
 
 async function confirmImport(){
  if(role!=='admin'||!pendingImport?.length)return;
@@ -1217,19 +1281,21 @@ async function showInvitationCard(invitationId){
 
  $('electronicCard').innerHTML=`
   <div class="invite">
-   <div class="small">TOGETHER WITH THEIR FAMILIES</div>
+   <div class="small">T O G E T H E R&nbsp; W I T H&nbsp; T H E I R&nbsp; F A M I L I E S</div>
 
-   <div style="font-size:13px;margin-top:20px">
+   <div style="font-size:13px;line-height:1.7;margin-top:18px;color:#34424c">
     JOYFULLY INVITE YOU TO CELEBRATE THE WEDDING OF
    </div>
 
    <div class="names">
-    Alfred F. Mhina<br>&<br>Theresia P. Marcel
+    Alfred F. Mhina<br>&amp;<br>Theresia P. Marcel
    </div>
 
    <div class="guestname">${escapeHtml(card.display_name)}</div>
 
-   <div style="font-size:17px;margin:18px">5 DECEMBER 2026</div>
+   <div style="font-size:18px;line-height:1.5;margin:18px 0;color:#35434d">
+    5 DECEMBER 2026
+   </div>
 
    <div class="details">
     <strong>WEDDING CEREMONY</strong><br>
@@ -1246,11 +1312,11 @@ async function showInvitationCard(invitationId){
    <div id="electronicQr" class="qr"></div>
 
    <div class="small">
-    YOUR PERSONAL INVITATION<br>
-    PLEASE PRESENT AT THE ENTRANCE
+    Y O U R&nbsp; P E R S O N A L&nbsp; I N V I T A T I O N<br>
+    P L E A S E&nbsp; P R E S E N T&nbsp; A T&nbsp; T H E&nbsp; E N T R A N C E
    </div>
 
-   <p style="font:12px system-ui;margin-top:15px">
+   <p style="font:12px system-ui;margin-top:16px;color:#52616b">
     Invitation capacity: ${capacity} person(s)
    </p>
   </div>
