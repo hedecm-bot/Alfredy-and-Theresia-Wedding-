@@ -182,3 +182,227 @@ body *{visibility:hidden!important}
 
 <div class="foot">Private wedding admission system · Guest data accessible only to authorised staff</div>
 </main>
+<script>
+const SUPABASE_URL = 'https://divzvuyndcywyynhjfcb.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_JPa-hOb4A5wewHL7ybYXLw_NjWCV0bM';
+
+let sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let staff=null,role=null,eventRow=null,scanner=null,currentMode='physical',guestCache=[];
+
+const $=id=>document.getElementById(id);
+function say(id,msg){$(id).textContent=msg}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+async function signIn(){
+const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+if(error){say('authMsg',error.message);return}
+await initApp()
+}
+
+async function initApp(){
+const {data:{user}}=await sb.auth.getUser();
+if(!user){$('auth').classList.remove('hidden');return}
+staff=user;
+
+const p=await sb.from('staff_profiles').select('full_name,role').eq('user_id',user.id).single();
+if(p.error){
+$('auth').classList.remove('hidden');
+say('authMsg','Staff profile not configured. Ask the administrator to assign your role.');
+return
+}
+
+role=p.data.role;
+
+const e=await sb.from('wedding_events').select('*').limit(1).single();
+if(e.error){
+$('auth').classList.remove('hidden');
+say('authMsg',e.error.message);
+return
+}
+
+eventRow=e.data;
+$('auth').classList.add('hidden');
+$('app').classList.remove('hidden');
+$('staffInfo').textContent=`Signed in: ${p.data.full_name} · ${role}`;
+
+$('tabAdmin').classList.toggle('hidden',role!=='admin');
+if(role!=='admin')$('tabAdmin').disabled=true;
+
+loadGuests();
+
+const params=new URLSearchParams(location.search);
+const token=params.get('invite');
+if(token){await processElectronicToken(token)}
+}
+
+async function signOut(){
+await stopScan();
+await sb.auth.signOut();
+$('app').classList.add('hidden');
+$('auth').classList.remove('hidden');
+$('password').value='';
+say('authMsg','You have signed out. Enter your staff credentials to continue.')
+}
+
+function showTab(which){
+$('gatePanel').classList.toggle('hidden',which!=='gate');
+$('adminPanel').classList.toggle('hidden',which!=='admin');
+$('tabGate').classList.toggle('active',which==='gate');
+$('tabAdmin').classList.toggle('active',which==='admin')
+}
+
+$('inviteType').addEventListener('change',()=>{
+$('guest2wrap').classList.toggle('hidden',$('inviteType').value!=='couple')
+});
+
+async function startScan(){
+if(scanner)return;
+scanner=new Html5Qrcode('reader');
+
+try{
+await scanner.start(
+{facingMode:'environment'},
+{fps:12,qrbox:{width:240,height:240}},
+async decoded=>{
+await stopScan();
+await handleQr(decoded)
+},
+()=>{}
+);
+say('scanInfo','Camera active. Point it at the invitation QR code.')
+}catch(e){
+scanner=null;
+say('scanInfo','Camera could not start. Check browser camera permission and use HTTPS.')
+}
+}
+
+async function stopScan(){
+if(scanner){
+try{
+if(scanner.isScanning)await scanner.stop();
+await scanner.clear()
+}catch(e){}
+scanner=null
+}
+}
+
+async function handleQr(raw){
+$('gateResult').innerHTML='';
+$('guestSearchArea').classList.add('hidden');
+
+let token=raw;
+try{
+const u=new URL(raw);
+token=u.searchParams.get('invite')||u.searchParams.get('physical')||u.searchParams.get('event')||raw
+}catch(e){}
+
+if(token===eventRow.physical_qr_code||token===eventRow.event_slug){
+currentMode='physical';
+$('guestSearchArea').classList.remove('hidden');
+say('scanInfo','Wedding invitation QR recognised. Search for the name written on the physical card.');
+$('guestSearch').focus();
+return
+}
+
+await processElectronicToken(token)
+}
+
+async function processElectronicToken(token){
+const {data:inv,error}=await sb.from('invitations')
+.select('id,invitation_code,delivery_type,invitees(id,full_name,admissions(id,admitted_at))')
+.eq('invitation_code',token)
+.eq('delivery_type','electronic')
+.maybeSingle();
+
+if(error||!inv){
+showResult('invalid','INVALID INVITATION','This electronic invitation is not registered.');
+return
+}
+
+currentMode='electronic';
+$('guestSearchArea').classList.add('hidden');
+$('scanInfo').textContent='Electronic invitation verified. Select the arriving person.';
+renderInviteeButtons(inv.invitees)
+}
+
+function renderInviteeButtons(list){
+$('gateResult').innerHTML='<h3>Registered guest(s)</h3>'+list.map(g=>`
+<div class="guest">
+<div>
+<strong>${escapeHtml(g.full_name)}</strong>
+<div class="muted">${g.admissions?.length?'Already admitted':'Not yet admitted'}</div>
+</div>
+<button class="btn ${g.admissions?.length?'secondary':'green'}"
+${g.admissions?.length?'disabled':''}
+onclick="admit('${g.id}')">
+${g.admissions?.length?'Already admitted':'Admit'}
+</button>
+</div>`).join('')
+}
+
+async function searchGuests(){
+const q=$('guestSearch').value.trim().toLowerCase();
+if(q.length<2){$('guestResults').innerHTML='';return}
+
+const {data,error}=await sb.from('invitees')
+.select('id,full_name,invitations!inner(invitation_code,delivery_type,event_id),admissions(id,admitted_at)')
+.eq('invitations.event_id',eventRow.id)
+.ilike('full_name',`%${q}%`)
+.limit(15);
+
+if(error){$('guestResults').textContent=error.message;return}
+
+guestCache=data||[];
+
+$('guestResults').innerHTML=guestCache.map(g=>`
+<div class="guest">
+<div>
+<strong>${escapeHtml(g.full_name)}</strong>
+<div class="muted">${g.admissions?.length?'Already admitted':'Not yet admitted'}</div>
+</div>
+<button class="btn ${g.admissions?.length?'secondary':'green'}"
+${g.admissions?.length?'disabled':''}
+onclick="admit('${g.id}')">
+${g.admissions?.length?'Already admitted':'Admit'}
+</button>
+</div>`).join('')||'<p class="muted">No matching registered guest.</p>'
+}
+
+async function admit(id){
+const {data,error}=await sb.rpc('admit_guest',{
+p_invitee_id:id,
+p_device_label:navigator.userAgent.slice(0,90)
+});
+
+if(error){
+showResult('invalid','NOT RECORDED',error.message);
+return
+}
+
+if(data.status==='admitted'){
+showResult('valid','ADMITTED',`${data.guest_name} · ${new Date(data.admitted_at).toLocaleTimeString()}`);
+
+if(currentMode==='physical'){
+searchGuests()
+}else{
+const b=await sb.from('invitees')
+.select('id,full_name,admissions(id,admitted_at)')
+.eq('id',id).single();
+
+if(b.data)renderInviteeButtons([b.data])
+}
+
+}else if(data.status==='already_admitted'){
+showResult('warning','ALREADY ADMITTED',`${data.guest_name} was previously admitted.`)
+}else{
+showResult('invalid','INVALID',data.message||'Admission not authorised')
+}
+}
+
+function showResult(type,title,detail){
+$('gateResult').innerHTML=`
+<div class="result ${type}">
+<div style="font-size:25px">${title}</div>
+<div style="font-size:14px;font-weight:500;margin-top:6px">${escapeHtml(detail)}</div>
+</div>`
+}
