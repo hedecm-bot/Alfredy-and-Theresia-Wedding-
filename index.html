@@ -6,14 +6,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172b3a">
 <title>Alfred & Theresia | Wedding Invitations</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
 <style>
-:root{--navy:#172b3a;--gold:#b58b4a;--cream:#fbf8f1;--green:#18794e;--red:#b42318;--amber:#9a6700}
+:root{--navy:#172b3a;--gold:#b58b4a;--green:#18794e;--red:#b42318;--amber:#9a6700}
 *{box-sizing:border-box}
 body{margin:0;background:#f3f5f6;color:#1c2730;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
 .top{background:var(--navy);color:white;padding:22px 16px;text-align:center;border-bottom:4px solid var(--gold)}
@@ -43,88 +41,23 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{text-align:left;padding:10px;border-bottom:1px solid #e6eaed}
 th{background:#f5f7f8}
 .status{font-size:12px;font-weight:750}
-
-/* ELECTRONIC CARD DESIGN */
-.invite{
- width:100%;
- max-width:430px;
- min-height:650px;
- margin:18px auto;
- padding:34px 24px 38px;
- text-align:center;
- background:#fff;
- border:1px solid #d8c29d;
- outline:0;
- font-family:Georgia,"Times New Roman",serif;
- color:#273744;
- box-shadow:none;
- position:relative;
-}
-.invite:before{
- content:"";
- position:absolute;
- inset:8px;
- border:1px solid #eadfc9;
- pointer-events:none;
-}
-.invite .names{
- font-size:30px;
- line-height:1.28;
- font-weight:400;
- color:#927347;
- margin:22px 0 20px;
-}
-.invite .small{
- font:11px/1.8 system-ui,-apple-system,Segoe UI,sans-serif;
- letter-spacing:2px;
- color:#34424c;
-}
-.invite .guestname{
- font:18px system-ui,-apple-system,Segoe UI,sans-serif;
- font-weight:750;
- color:#34424c;
- margin:20px 0 18px;
-}
-.invite .details{
- font:15px/1.85 system-ui,-apple-system,Segoe UI,sans-serif;
- color:#35434d;
- margin:20px 0 22px;
-}
-.invite .details strong{
- font-size:14px;
- font-weight:800;
- color:#293944;
-}
-.invite .qr{
- display:flex;
- justify-content:center;
- margin:20px auto 18px;
-}
-.invite .qr img,.invite .qr canvas{
- display:block;
- max-width:100%;
- height:auto;
-}
+.invite{width:100%;max-width:430px;min-height:650px;margin:18px auto;padding:34px 24px 38px;text-align:center;background:#fff;border:1px solid #d8c29d;font-family:Georgia,"Times New Roman",serif;color:#273744;position:relative}
+.invite:before{content:"";position:absolute;inset:8px;border:1px solid #eadfc9;pointer-events:none}
+.invite .names{font-size:30px;line-height:1.28;font-weight:400;color:#927347;margin:22px 0 20px}
+.invite .small{font:11px/1.8 system-ui;letter-spacing:2px;color:#34424c}
+.invite .guestname{font:18px system-ui;font-weight:750;color:#34424c;margin:20px 0 18px}
+.invite .details{font:15px/1.85 system-ui;color:#35434d;margin:20px 0 22px}
+.invite .details strong{font-size:14px;font-weight:800;color:#293944}
+.invite .qr{display:flex;justify-content:center;margin:20px auto 18px}
+.invite .qr img,.invite .qr canvas{display:block;max-width:100%;height:auto}
 .foot{text-align:center;color:#68747d;font-size:12px;padding:20px}
 .history{text-align:left;font-size:13px;font-weight:400;margin-top:12px}
 .history div{padding:7px 0;border-bottom:1px solid #e5e5e5}
 .import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}
-
 @media print{
  body *{visibility:hidden!important}
  .invite,.invite *{visibility:visible!important}
- .invite{
-  position:absolute;
-  left:0;
-  top:0;
-  width:100%;
-  max-width:none;
-  margin:0;
-  outline:0;
-  box-shadow:none;
-  -webkit-print-color-adjust:exact;
-  print-color-adjust:exact;
- }
+ .invite{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media(max-width:560px){
  .top h1{font-size:23px}
@@ -134,15 +67,12 @@ th{background:#f5f7f8}
 }
 </style>
 </head>
-
 <body>
 <header class="top">
 <h1>Alfred F. Mhina & Theresia P. Marcel</h1>
 <p>WEDDING CEREMONY · UKOMBOZI CHURCH, TEGETA SKANKA · CELEBRATIONS · BANORA LTD HALL, SURVEY MLALAKUWA · OPPOSITE MLIMANI CITY VILLAGE</p>
 </header>
-
 <main class="wrap">
-
 <section id="auth" class="card">
 <h2>Staff sign in</h2>
 <label>Email</label>
@@ -176,1193 +106,469 @@ th{background:#f5f7f8}
 
 <section id="adminPanel" class="card hidden">
 <h2>Guest administration</h2>
-
 <h3>Create invitation</h3>
 <label>Invitation type</label>
 <select id="inviteType">
 <option value="single">Single guest · 1 person</option>
 <option value="couple">Double invitation · 2 people</option>
 </select>
-
 <label>Invitation display name</label>
 <input id="displayName" placeholder="Example: Mr & Mrs Jonathan">
 <button id="createButton" onclick="createInvitation()">Create electronic invitation</button>
 <p id="createMsg" class="muted"></p>
-
 <hr>
-
 <h3>Import and clean guest list</h3>
-<p class="muted">
-Upload rough guest lists in Excel, CSV, TSV, TXT, JSON or ODS format.
-The analyser recognises alternative headings, searches for headings,
-and can also inspect lists without headings. It does not require a second
-guest name. Each row represents one invitation card.
-</p>
-
+<p class="muted">Upload rough guest lists in Excel, CSV, TSV, TXT, JSON or ODS format. The analyser recognises alternative headings and can inspect lists without headings. Each row represents one invitation card. A double invitation needs only one display name.</p>
 <button class="secondary" onclick="downloadTemplate()">Download Excel template</button>
-
 <label>Select guest list file</label>
 <input type="file" id="guestFile" accept=".xlsx,.xls,.csv,.tsv,.txt,.json,.ods,.xlsm">
-
-<p class="muted">
-Use S or Single for one-person invitations and D, Double or Couple for
-two-person invitations. A double invitation needs only one display name.
-</p>
-
+<p class="muted">Use S or Single for one-person invitations and D, Double or Couple for two-person invitations.</p>
 <button id="previewImportButton" class="secondary" onclick="previewImport()">Analyse and preview file</button>
 <div id="importPreview"></div>
 <button id="confirmImportButton" class="green hidden" onclick="confirmImport()">Confirm and import invitations</button>
 <p id="importMsg" class="muted"></p>
-
 <hr>
-
 <h3>Registered invitations</h3>
+<p class="muted">Edit corrects a guest's display name. Cancel invalidates the invitation QR code but retains its record and admission history.</p>
 <button class="secondary" onclick="loadGuests()">Refresh invitation register</button>
 <button class="secondary" onclick="downloadAttendance()">Export attendance CSV</button>
 <div id="guestTable" class="tablewrap"></div>
-
 <hr>
-
 <h3>Electronic invitation card</h3>
 <label>Select invitation</label>
-<select id="electronicSelect">
-<option value="">Select invitation</option>
-</select>
+<select id="electronicSelect"><option value="">Select invitation</option></select>
 <button class="secondary" onclick="previewElectronic()">View invitation card</button>
 <div id="electronicCard"></div>
 </section>
 </section>
-
 <div class="foot">Private wedding admission system · Authorised staff only</div>
 </main>
 
 <script>
 const SUPABASE_URL='https://divzvuyndcywyynhjfcb.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_JPa-hOb4A5wewHL7ybYXLw_NjWCV0bM';
-
-const sb=window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_PUBLISHABLE_KEY,
- {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
-);
-
-let staff=null;
-let role=null;
-let eventRow=null;
-let scanner=null;
-let guestCache=[];
-let pendingImport=null;
-let currentGateCard=null;
-
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let staff=null,role=null,eventRow=null,scanner=null,guestCache=[],pendingImport=null,currentGateCard=null;
 const $=id=>document.getElementById(id);
-
-function say(id,message){
- $(id).textContent=message;
-}
-
-function escapeHtml(value){
- return String(value??'').replace(/[&<>"']/g,char=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[char]));
-}
-
-function admissionStatus(status){
- if(status==='fully_admitted')return 'FULLY ADMITTED';
- if(status==='partially_admitted')return 'PARTIALLY ADMITTED';
- return 'NOT YET ADMITTED';
-}
+function say(id,message){$(id).textContent=message;}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function admissionStatus(status){if(status==='fully_admitted')return 'FULLY ADMITTED';if(status==='partially_admitted')return 'PARTIALLY ADMITTED';return 'NOT YET ADMITTED';}
 
 /* STAFF LOGIN */
-
 async function signIn(){
- const email=$('email').value.trim();
- const password=$('password').value;
-
- if(!email||!password){
-  say('authMsg','Enter your email and password.');
-  return;
- }
-
- $('signInButton').disabled=true;
- say('authMsg','Signing in...');
-
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password){say('authMsg','Enter your email and password.');return;}
+ $('signInButton').disabled=true;say('authMsg','Signing in...');
  const {error}=await sb.auth.signInWithPassword({email,password});
-
  $('signInButton').disabled=false;
-
- if(error){
-  say('authMsg',error.message);
-  return;
- }
-
+ if(error){say('authMsg',error.message);return;}
  await initApp();
 }
-
 async function initApp(){
  const {data:{user},error:authError}=await sb.auth.getUser();
-
- if(authError||!user){
-  $('auth').classList.remove('hidden');
-  $('app').classList.add('hidden');
-  return;
- }
-
+ if(authError||!user){$('auth').classList.remove('hidden');$('app').classList.add('hidden');return;}
  staff=user;
-
  const {data,error}=await sb.rpc('get_app_context');
-
- if(error||!data){
-  $('auth').classList.remove('hidden');
-  $('app').classList.add('hidden');
-  say('authMsg',error?.message||'Staff access is not configured.');
-  return;
- }
-
+ if(error||!data){$('auth').classList.remove('hidden');$('app').classList.add('hidden');say('authMsg',error?.message||'Staff access is not configured.');return;}
  role=data.role;
-
- eventRow={
-  id:data.event_id,
-  name:data.event_name,
-  date:data.event_date,
-  venue:data.venue
- };
-
- if(!['admin','gate'].includes(role)){
-  await sb.auth.signOut();
-  say('authMsg','Your account is not authorised for this system.');
-  return;
- }
-
- $('auth').classList.add('hidden');
- $('app').classList.remove('hidden');
-
+ eventRow={id:data.event_id,name:data.event_name,date:data.event_date,venue:data.venue};
+ if(!['admin','gate'].includes(role)){await sb.auth.signOut();say('authMsg','Your account is not authorised for this system.');return;}
+ $('auth').classList.add('hidden');$('app').classList.remove('hidden');
  $('staffInfo').textContent=`Signed in: ${data.full_name} · ${role}`;
  $('eventInfo').textContent=`${data.event_name} · ${data.event_date}`;
-
  $('tabAdmin').classList.toggle('hidden',role!=='admin');
-
- if(role==='admin'){
-  showTab('admin');
-  await loadGuests();
- }else{
-  showTab('gate');
- }
-
+ if(role==='admin'){showTab('admin');await loadGuests();}else{showTab('gate');}
  const token=new URLSearchParams(location.search).get('invite');
-
- if(token){
-  showTab('gate');
-  await verifyInvitation(token);
- }
+ if(token){showTab('gate');await verifyInvitation(token);}
 }
-
 async function signOut(){
- await stopScan();
- await sb.auth.signOut();
-
- staff=null;
- role=null;
- eventRow=null;
- currentGateCard=null;
-
- $('app').classList.add('hidden');
- $('auth').classList.remove('hidden');
- $('password').value='';
-
+ await stopScan();await sb.auth.signOut();
+ staff=null;role=null;eventRow=null;currentGateCard=null;
+ $('app').classList.add('hidden');$('auth').classList.remove('hidden');$('password').value='';
  say('authMsg','You have signed out.');
 }
-
 function showTab(which){
  $('gatePanel').classList.toggle('hidden',which!=='gate');
  $('adminPanel').classList.toggle('hidden',which!=='admin');
-
  $('tabGate').classList.toggle('active',which==='gate');
  $('tabAdmin').classList.toggle('active',which==='admin');
 }
 
 /* GATE SCANNER */
-
 async function startScan(){
- if(!['admin','gate'].includes(role)){
-  say('scanInfo','Authorised staff sign-in required.');
-  return;
- }
-
+ if(!['admin','gate'].includes(role)){say('scanInfo','Authorised staff sign-in required.');return;}
  if(scanner)return;
-
  scanner=new Html5Qrcode('reader');
-
  try{
-  await scanner.start(
-   {facingMode:'environment'},
-   {fps:12,qrbox:{width:240,height:240}},
-   async decodedText=>{
-    await stopScan();
-    await handleQr(decodedText);
-   },
-   ()=>{}
-  );
-
+  await scanner.start({facingMode:'environment'},{fps:12,qrbox:{width:240,height:240}},async decodedText=>{await stopScan();await handleQr(decodedText);},()=>{});
   say('scanInfo','Camera active. Scan an electronic invitation.');
- }catch(error){
-  scanner=null;
-  say('scanInfo','Camera could not start. Check camera permission and use HTTPS.');
- }
+ }catch(error){scanner=null;say('scanInfo','Camera could not start. Check camera permission and use HTTPS.');}
 }
-
 async function stopScan(){
  if(!scanner)return;
-
- try{
-  if(scanner.isScanning)await scanner.stop();
-  await scanner.clear();
- }catch(error){
-  console.warn(error);
- }
-
+ try{if(scanner.isScanning)await scanner.stop();await scanner.clear();}catch(error){console.warn(error);}
  scanner=null;
 }
-
 async function handleQr(raw){
  let token=raw;
-
- try{
-  const url=new URL(raw);
-  token=url.searchParams.get('invite')||raw;
- }catch(error){}
-
- if(!token||token.length<20){
-  showGateMessage('invalid','INVALID QR','This does not appear to be a valid electronic invitation.');
-  return;
- }
-
+ try{const url=new URL(raw);token=url.searchParams.get('invite')||raw;}catch(error){}
+ if(!token||token.length<20){showGateMessage('invalid','INVALID QR','This does not appear to be a valid electronic invitation.');return;}
  await verifyInvitation(token);
 }
-
 function showGateMessage(type,title,detail){
- $('gateResult').innerHTML=`
-  <div class="result ${type}">
-   <div style="font-size:23px">${escapeHtml(title)}</div>
-   <div style="font-size:14px;font-weight:500;margin-top:7px">${escapeHtml(detail)}</div>
-  </div>`;
+ $('gateResult').innerHTML=`<div class="result ${type}"><div style="font-size:23px">${escapeHtml(title)}</div><div style="font-size:14px;font-weight:500;margin-top:7px">${escapeHtml(detail)}</div></div>`;
 }
-
 async function verifyInvitation(token){
- if(!['admin','gate'].includes(role)){
-  showGateMessage('invalid','STAFF SIGN-IN REQUIRED','Sign in with an authorised staff account.');
-  return;
- }
+ if(!['admin','gate'].includes(role)){showGateMessage('invalid','STAFF SIGN-IN REQUIRED','Sign in with an authorised staff account.');return;}
+ currentGateCard=null;$('gateResult').innerHTML='';say('scanInfo','Checking invitation...');
 
- currentGateCard=null;
- $('gateResult').innerHTML='';
- say('scanInfo','Checking invitation...');
+ // Check cancellation before displaying admission controls.
+ const {data:statusData,error:statusError}=await sb.rpc('get_invitation_status',{p_code:token});
+ if(statusError){showGateMessage('invalid','VERIFICATION FAILED',statusError.message);return;}
+ if(!statusData||!statusData.invitation_id){showGateMessage('invalid','INVALID INVITATION','This electronic invitation is not registered.');return;}
+ if(statusData.status==='cancelled'){showGateMessage('invalid','INVITATION CANCELLED','This invitation has been cancelled. Admission is not permitted.');return;}
 
  const {data,error}=await sb.rpc('get_gate_invitation',{p_code:token});
-
- if(error){
-  showGateMessage('invalid','VERIFICATION FAILED',error.message);
-  return;
- }
-
- if(!data||!data.invitation_id){
-  showGateMessage('invalid','INVALID INVITATION','This electronic invitation is not registered.');
-  return;
- }
-
- currentGateCard=data;
- say('scanInfo','Invitation verified.');
-
- renderCardAdmission(data);
+ if(error){showGateMessage('invalid','VERIFICATION FAILED',error.message);return;}
+ if(!data||!data.invitation_id){showGateMessage('invalid','INVALID INVITATION','This electronic invitation is not registered.');return;}
+ currentGateCard=data;say('scanInfo','Invitation verified.');renderCardAdmission(data);
 }
-
 function renderCardAdmission(data){
- const limit=Number(data.admission_limit||1);
- const admitted=Number(data.admitted_count||0);
- const remaining=Number(data.remaining||0);
-
+ const limit=Number(data.admission_limit||1),admitted=Number(data.admitted_count||0),remaining=Number(data.remaining||0);
  const history=Array.isArray(data.admissions)?data.admissions:[];
-
- const historyHtml=history.length
-  ?`<div class="history">
-    <strong>Admission history</strong>
-    ${history.map(item=>`
-     <div>
-      Admission ${escapeHtml(item.admission_number)}
-      · ${escapeHtml(item.admitted_at?new Date(item.admitted_at).toLocaleString():'')}
-     </div>
-    `).join('')}
-   </div>`
-  :'<p class="muted">No admission has been recorded yet.</p>';
-
+ const historyHtml=history.length?`<div class="history"><strong>Admission history</strong>${history.map(item=>`<div>Admission ${escapeHtml(item.admission_number)} · ${escapeHtml(item.admitted_at?new Date(item.admitted_at).toLocaleString():'')}</div>`).join('')}</div>`:'<p class="muted">No admission has been recorded yet.</p>';
  $('gateResult').innerHTML=`
-  <div class="guest">
-   <h2 style="margin:5px 0">${escapeHtml(data.display_name)}</h2>
-
-   <p class="muted">
-    ${data.type==='couple'?'DOUBLE INVITATION · 2 PEOPLE':'SINGLE INVITATION · 1 PERSON'}
-   </p>
-
-   <div class="result ${remaining===0?'warning':admitted>0?'warning':'valid'}">
-    <div>${escapeHtml(admissionStatus(data.card_status))}</div>
-    <div style="font-size:15px;margin-top:8px">Admitted: ${admitted} / ${limit}</div>
-    <div style="font-size:15px">Remaining: ${remaining}</div>
-   </div>
-
-   ${historyHtml}
-
-   <div class="guest-actions">
-    <button class="green" ${remaining>=1?'':'disabled'} onclick="admitCardPeople(1)">
-     Admit 1
-    </button>
-
-    <button class="green" ${remaining>=2?'':'disabled'} onclick="admitCardPeople(2)">
-     Admit 2
-    </button>
-
-    <button class="secondary" onclick="refreshCurrentCard()">
-     Refresh status
-    </button>
-   </div>
-  </div>`;
+ <div class="guest">
+ <h2 style="margin:5px 0">${escapeHtml(data.display_name)}</h2>
+ <p class="muted">${data.type==='couple'?'DOUBLE INVITATION · 2 PEOPLE':'SINGLE INVITATION · 1 PERSON'}</p>
+ <div class="result ${remaining===0?'warning':admitted>0?'warning':'valid'}">
+ <div>${escapeHtml(admissionStatus(data.card_status))}</div>
+ <div style="font-size:15px;margin-top:8px">Admitted: ${admitted} / ${limit}</div>
+ <div style="font-size:15px">Remaining: ${remaining}</div>
+ </div>
+ ${historyHtml}
+ <div class="guest-actions">
+ <button class="green" ${remaining>=1?'':'disabled'} onclick="admitCardPeople(1)">Admit 1</button>
+ <button class="green" ${remaining>=2?'':'disabled'} onclick="admitCardPeople(2)">Admit 2</button>
+ <button class="secondary" onclick="refreshCurrentCard()">Refresh status</button>
+ </div></div>`;
 }
-
 async function admitCardPeople(count){
- if(!currentGateCard||!['admin','gate'].includes(role)){
-  showGateMessage('invalid','NO VERIFIED CARD','Scan an invitation first.');
-  return;
- }
-
+ if(!currentGateCard||!['admin','gate'].includes(role)){showGateMessage('invalid','NO VERIFIED CARD','Scan an invitation first.');return;}
  const remaining=Number(currentGateCard.remaining||0);
-
- if(count>remaining){
-  showGateMessage('warning','NOT ENOUGH PLACES',`Only ${remaining} admission(s) remain.`);
-  return;
- }
-
+ if(count>remaining){showGateMessage('warning','NOT ENOUGH PLACES',`Only ${remaining} admission(s) remain.`);return;}
  const invitationId=currentGateCard.invitation_id;
-
- $('gateResult').querySelectorAll('button').forEach(button=>{
-  button.disabled=true;
- });
-
+ $('gateResult').querySelectorAll('button').forEach(button=>button.disabled=true);
  say('scanInfo','Recording admission...');
-
- const {error}=await sb.rpc('admit_invitation',{
-  p_invitation_id:invitationId,
-  p_count:count,
-  p_device_label:navigator.userAgent.slice(0,100)
- });
-
- if(error){
-  showGateMessage('invalid','ADMISSION NOT RECORDED',error.message);
-  await refreshCurrentCard();
-  return;
- }
-
- say('scanInfo',`Successfully recorded ${count} admission(s).`);
- await refreshCurrentCard();
+ const {error}=await sb.rpc('admit_invitation',{p_invitation_id:invitationId,p_count:count,p_device_label:navigator.userAgent.slice(0,100)});
+ if(error){showGateMessage('invalid','ADMISSION NOT RECORDED',error.message);await refreshCurrentCard();return;}
+ say('scanInfo',`Successfully recorded ${count} admission(s).`);await refreshCurrentCard();
 }
-
 async function refreshCurrentCard(){
  if(!currentGateCard)return;
-
  const code=currentGateCard.invitation_code;
-
- if(!code){
-  showGateMessage('warning','REFRESH UNAVAILABLE','Please scan the invitation again to check its latest status.');
-  return;
- }
-
+ if(!code){showGateMessage('warning','REFRESH UNAVAILABLE','Please scan the invitation again to check its latest status.');return;}
  await verifyInvitation(code);
 }
 
-/* CREATE ONE INVITATION CARD */
-
+/* CREATE INVITATION */
 async function createInvitation(){
  if(role!=='admin'||!eventRow)return;
-
- const type=$('inviteType').value;
- const displayName=$('displayName').value.trim();
-
- if(displayName.length<2){
-  say('createMsg','Enter the invitation display name.');
-  return;
- }
-
- $('createButton').disabled=true;
- say('createMsg','Creating invitation...');
-
- const {data,error}=await sb.rpc('admin_create_card',{
-  p_event_id:eventRow.id,
-  p_type:type,
-  p_display_name:displayName
- });
-
+ const type=$('inviteType').value,displayName=$('displayName').value.trim();
+ if(displayName.length<2){say('createMsg','Enter the invitation display name.');return;}
+ $('createButton').disabled=true;say('createMsg','Creating invitation...');
+ const {data,error}=await sb.rpc('admin_create_card',{p_event_id:eventRow.id,p_type:type,p_display_name:displayName});
  $('createButton').disabled=false;
-
- if(error){
-  say('createMsg',error.message);
-  return;
- }
-
- if(!data||!data.invitation_id){
-  say('createMsg','The database did not return the new invitation.');
-  return;
- }
-
- $('displayName').value='';
- say('createMsg','Electronic invitation created successfully.');
-
- await loadGuests();
- await showInvitationCard(data.invitation_id);
+ if(error){say('createMsg',error.message);return;}
+ if(!data||!data.invitation_id){say('createMsg','The database did not return the new invitation.');return;}
+ $('displayName').value='';say('createMsg','Electronic invitation created successfully.');
+ await loadGuests();await showInvitationCard(data.invitation_id);
 }
 
-/* FLEXIBLE IMPORT AND CLEANING */
-
-function cleanName(value){
- return String(value??'')
-  .replace(/\u00a0/g,' ')
-  .replace(/\s+/g,' ')
-  .replace(/^[\s•●▪\-–—]+/,'')
-  .replace(/^\d{1,4}[.)]\s*/,'')
-  .trim();
-}
-
-function normaliseHeader(value){
- return String(value??'')
-  .toLowerCase()
-  .trim()
-  .replace(/[\u00a0\s\-./\\]+/g,'_')
-  .replace(/[()[\]{}:]/g,'')
-  .replace(/_+/g,'_')
-  .replace(/^_|_$/g,'');
-}
-
+/* IMPORT AND CLEAN GUEST LIST */
+function cleanName(value){return String(value??'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').replace(/^[\s•●▪\-–—]+/,'').replace(/^\d{1,4}[.)]\s*/,'').trim();}
+function normaliseHeader(value){return String(value??'').toLowerCase().trim().replace(/[\u00a0\s\-./\\]+/g,'_').replace(/[()[\]{}:]/g,'').replace(/_+/g,'_').replace(/^_|_$/g,'');}
 function normaliseType(value){
  const v=String(value??'').trim().toLowerCase().replace(/[._-]/g,' ');
-
- if(['s','single','single guest','individual','one','1','1 person','individual guest','solo'].includes(v)){
-  return 'single';
- }
-
- if(['d','c','couple','double','two','2','2 people','pair','duo','mr and mrs'].includes(v)){
-  return 'couple';
- }
-
+ if(['s','single','single guest','individual','one','1','1 person','individual guest','solo'].includes(v))return 'single';
+ if(['d','c','couple','double','two','2','2 people','pair','duo','mr and mrs'].includes(v))return 'couple';
  if(/\b(couple|double|pair|duo)\b/.test(v))return 'couple';
  if(/\b(single|individual)\b/.test(v))return 'single';
-
  return '';
 }
-
-const NAME_HEADERS=[
- 'display_name','guest_name','full_name','name','guest','invitee',
- 'recipient','invitation_name','guest_names','person_name',
- 'contact_name','attendee','member_name','customer_name',
- 'jina','majina','majina_yote','jina_la_mgeni',
- 'guest1','guest_1','first_guest','guest_one',
- 'invitee_name','mgeni','majina_ya_wageni','guest_full_name'
-];
-
-const TYPE_HEADERS=[
- 'type','invitation_type','guest_type','category','guest_category',
- 'invite_type','invitation_category','class','group','code',
- 'guest_code','status_type','aina','aina_ya_mwaliko',
- 'kundi','d_s','guest_class','admission_type'
-];
-
-const CAPACITY_HEADERS=[
- 'capacity','admission_limit','number_of_guests','guest_count',
- 'people','persons','pax'
-];
-
-function findHeaderIndex(headers,aliases){
- return headers.findIndex(h=>
-  aliases.some(a=>h===a||h.startsWith(a+'_')||h.endsWith('_'+a))
- );
-}
-
+const NAME_HEADERS=['display_name','guest_name','full_name','name','guest','invitee','recipient','invitation_name','guest_names','person_name','contact_name','attendee','member_name','customer_name','jina','majina','majina_yote','jina_la_mgeni','guest1','guest_1','first_guest','guest_one','invitee_name','mgeni','majina_ya_wageni','guest_full_name'];
+const TYPE_HEADERS=['type','invitation_type','guest_type','category','guest_category','invite_type','invitation_category','class','group','code','guest_code','status_type','aina','aina_ya_mwaliko','kundi','d_s','guest_class','admission_type'];
+const CAPACITY_HEADERS=['capacity','admission_limit','number_of_guests','guest_count','people','persons','pax'];
+function findHeaderIndex(headers,aliases){return headers.findIndex(h=>aliases.some(a=>h===a||h.startsWith(a+'_')||h.endsWith('_'+a)));}
 function isNoiseCell(value){
  const s=cleanName(value);
-
- if(!s)return true;
- if(/^\d{1,4}$/.test(s))return true;
- if(/^\+?\d[\d ()-]{7,}$/.test(s))return true;
-
+ if(!s||/^\d{1,4}$/.test(s)||/^\+?\d[\d ()-]{7,}$/.test(s))return true;
  return /^(no\.?|s\/n|serial|number|total|grand total|category|type|name|guest|guest list|wedding guest list|phone|mobile|contact|amount|remarks|comment)$/i.test(s);
 }
-
 function looksLikePersonName(value){
  const s=cleanName(value);
-
  if(isNoiseCell(s)||s.length<2||s.length>100)return false;
  if(/^https?:\/\//i.test(s)||/@/.test(s)||/\d{5,}/.test(s))return false;
-
  return /[A-Za-z\u00c0-\u024f\u0100-\u017f]/.test(s);
 }
-
 function inferTypeFromText(value){
  const s=cleanName(value).toLowerCase();
-
  if(!s)return '';
-
- if(/\b(mr\s*&\s*mrs|mr\s+and\s+mrs|mrs\s*&\s*mr|husband\s+and\s+wife|wife\s+and\s+husband|couple|duo|pair)\b/i.test(s)){
-  return 'couple';
- }
-
+ if(/\b(mr\s*&\s*mrs|mr\s+and\s+mrs|mrs\s*&\s*mr|husband\s+and\s+wife|wife\s+and\s+husband|couple|duo|pair)\b/i.test(s))return 'couple';
  if(/\s&\s/.test(s))return 'couple';
-
  return '';
 }
-
 function cleanRowsFromSheet(sheet,sheetName){
- const matrix=XLSX.utils.sheet_to_json(sheet,{
-  header:1,
-  defval:'',
-  raw:false,
-  blankrows:false
- });
-
- if(!matrix.length){
-  return {records:[],issues:[],sheetName,ignored:0};
- }
-
- let headerRow=-1;
- let nameIndex=-1;
- let typeIndex=-1;
- let capacityIndex=-1;
- let bestScore=0;
-
+ const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:false,blankrows:false});
+ if(!matrix.length)return {records:[],issues:[],sheetName,ignored:0};
+ let headerRow=-1,nameIndex=-1,typeIndex=-1,capacityIndex=-1,bestScore=0;
  for(let r=0;r<Math.min(matrix.length,30);r++){
   const headers=matrix[r].map(normaliseHeader);
-
-  const ni=findHeaderIndex(headers,NAME_HEADERS);
-  const ti=findHeaderIndex(headers,TYPE_HEADERS);
-  const ci=findHeaderIndex(headers,CAPACITY_HEADERS);
-
+  const ni=findHeaderIndex(headers,NAME_HEADERS),ti=findHeaderIndex(headers,TYPE_HEADERS),ci=findHeaderIndex(headers,CAPACITY_HEADERS);
   const score=(ni>=0?4:0)+(ti>=0?2:0)+(ci>=0?1:0);
-
-  if(score>bestScore&&ni>=0){
-   bestScore=score;
-   headerRow=r;
-   nameIndex=ni;
-   typeIndex=ti;
-   capacityIndex=ci;
-  }
+  if(score>bestScore&&ni>=0){bestScore=score;headerRow=r;nameIndex=ni;typeIndex=ti;capacityIndex=ci;}
  }
-
- const records=[];
- const issues=[];
- let ignored=0;
-
+ const records=[],issues=[];let ignored=0;
  for(let r=headerRow>=0?headerRow+1:0;r<matrix.length;r++){
   const row=matrix[r]||[];
-
-  if(row.every(v=>String(v??'').trim()==='')){
-   ignored++;
-   continue;
-  }
-
+  if(row.every(v=>String(v??'').trim()==='')){ignored++;continue;}
   let display='';
-
-  if(headerRow>=0){
-   display=cleanName(row[nameIndex]);
-  }else{
-   const values=row.map(cleanName);
-
-   const possible=values.filter(v=>
-    !normaliseType(v)&&looksLikePersonName(v)
-   );
-
-   if(possible.length){
-    display=possible[0];
-   }
+  if(headerRow>=0){display=cleanName(row[nameIndex]);}
+  else{
+   const possible=row.map(cleanName).filter(v=>!normaliseType(v)&&looksLikePersonName(v));
+   if(possible.length)display=possible[0];
   }
-
-  if(!display){
-   ignored++;
-   continue;
-  }
-
+  if(!display){ignored++;continue;}
   let type='';
-
-  if(typeIndex>=0){
-   type=normaliseType(row[typeIndex]);
-  }
-
+  if(typeIndex>=0)type=normaliseType(row[typeIndex]);
   if(!type&&capacityIndex>=0){
    const cap=String(row[capacityIndex]??'').trim();
-
    if(['1','1.0'].includes(cap))type='single';
    if(['2','2.0'].includes(cap))type='couple';
   }
-
-  if(!type){
-   type=row.map(inferTypeFromText).find(Boolean)||inferTypeFromText(display);
-  }
-
-  if(!type){
-   issues.push(
-    sheetName+', row '+(r+1)+': invitation type is unclear for "'+
-    display+'". Mark it S/single or D/double.'
-   );
-   continue;
-  }
-
-  records.push({
-   type:type,
-   display_name:display,
-   _source:sheetName+', row '+(r+1)
-  });
+  if(!type)type=row.map(inferTypeFromText).find(Boolean)||inferTypeFromText(display);
+  if(!type){issues.push(sheetName+', row '+(r+1)+': invitation type is unclear for "'+display+'". Mark it S/single or D/double.');continue;}
+  records.push({type:type,display_name:display,_source:sheetName+', row '+(r+1)});
  }
-
  return {records,issues,sheetName,ignored};
 }
-
-function duplicateKey(name){
- return cleanName(name)
-  .toLocaleLowerCase()
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g,'')
-  .replace(/[^a-z0-9]/g,'');
-}
-
-function existingGuestKeys(){
- return new Set(
-  guestCache.map(g=>duplicateKey(g.display_name)).filter(Boolean)
- );
-}
-
+function duplicateKey(name){return cleanName(name).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');}
+function existingGuestKeys(){return new Set(guestCache.map(g=>duplicateKey(g.display_name)).filter(Boolean));}
 function downloadTemplate(){
- const rows=[
-  ['Type','Display Name'],
-  ['S','John Peter'],
-  ['D','Mr & Mrs Jonathan'],
-  ['S','Theresa Chanzi']
- ];
-
- const sheet=XLSX.utils.aoa_to_sheet(rows);
- const book=XLSX.utils.book_new();
-
+ const rows=[['Type','Display Name'],['S','John Peter'],['D','Mr & Mrs Jonathan'],['S','Theresa Chanzi']];
+ const sheet=XLSX.utils.aoa_to_sheet(rows),book=XLSX.utils.book_new();
  XLSX.utils.book_append_sheet(book,sheet,'Guest List');
-
  XLSX.writeFile(book,'Wedding_Guest_List_Template.xlsx');
 }
-
-/* IMPORT PREVIEW */
-
 async function previewImport(){
  if(role!=='admin')return;
-
  const file=$('guestFile').files[0];
-
- if(!file){
-  say('importMsg','Choose a guest list file first.');
-  return;
- }
-
- pendingImport=null;
- $('confirmImportButton').classList.add('hidden');
- $('importPreview').innerHTML='';
-
- $('previewImportButton').disabled=true;
- say('importMsg','Analysing file and checking the invitation register...');
-
+ if(!file){say('importMsg','Choose a guest list file first.');return;}
+ pendingImport=null;$('confirmImportButton').classList.add('hidden');$('importPreview').innerHTML='';
+ $('previewImportButton').disabled=true;say('importMsg','Analysing file and checking the invitation register...');
  try{
   await loadGuests();
-
-  const ext=(file.name.split('.').pop()||'').toLowerCase();
-  let workbook;
-
+  const ext=(file.name.split('.').pop()||'').toLowerCase();let workbook;
   if(ext==='json'){
    const parsed=JSON.parse(await file.text());
-
-   const arr=Array.isArray(parsed)
-    ?parsed
-    :(parsed.guests||parsed.data||parsed.rows||[]);
-
-   if(!Array.isArray(arr)||!arr.length){
-    throw new Error('JSON file must contain an array of guest records.');
-   }
-
-   const keys=Object.keys(arr[0]||{});
-
-   const aoa=[
-    keys,
-    ...arr.map(obj=>keys.map(k=>obj[k]??''))
-   ];
-
-   const sheet=XLSX.utils.aoa_to_sheet(aoa);
-
-   workbook=XLSX.utils.book_new();
-   XLSX.utils.book_append_sheet(workbook,sheet,'JSON Guest List');
-
+   const arr=Array.isArray(parsed)?parsed:(parsed.guests||parsed.data||parsed.rows||[]);
+   if(!Array.isArray(arr)||!arr.length)throw new Error('JSON file must contain an array of guest records.');
+   const keys=Object.keys(arr[0]||{}),aoa=[keys,...arr.map(obj=>keys.map(k=>obj[k]??''))];
+   const sheet=XLSX.utils.aoa_to_sheet(aoa);workbook=XLSX.utils.book_new();XLSX.utils.book_append_sheet(workbook,sheet,'JSON Guest List');
   }else{
-   const buffer=await file.arrayBuffer();
-   workbook=XLSX.read(buffer,{type:'array',cellDates:false});
+   const buffer=await file.arrayBuffer();workbook=XLSX.read(buffer,{type:'array',cellDates:false});
   }
-
-  if(!workbook.SheetNames?.length){
-   throw new Error('No worksheets or readable guest records were found.');
-  }
-
-  let allRecords=[];
-  let allIssues=[];
-  let sheetSummaries=[];
-
+  if(!workbook.SheetNames?.length)throw new Error('No worksheets or readable guest records were found.');
+  let allRecords=[],allIssues=[],sheetSummaries=[];
   for(const sheetName of workbook.SheetNames){
    const result=cleanRowsFromSheet(workbook.Sheets[sheetName],sheetName);
-
-   allRecords=allRecords.concat(result.records);
-   allIssues=allIssues.concat(result.issues);
-
-   sheetSummaries.push(
-    sheetName+': '+result.records.length+' recognised record(s)'
-   );
+   allRecords=allRecords.concat(result.records);allIssues=allIssues.concat(result.issues);
+   sheetSummaries.push(sheetName+': '+result.records.length+' recognised record(s)');
   }
-
   if(!allRecords.length){
-   $('importPreview').innerHTML=`
-    <div class="result invalid">
-     No usable guest records were identified.
-     <div class="import-summary">
-      ${allIssues.slice(0,20).map(x=>'<div>'+escapeHtml(x)+'</div>').join('')}
-     </div>
-    </div>`;
-
-   say('importMsg','No invitations were imported. Check that each row has a display name and invitation type.');
-   return;
+   $('importPreview').innerHTML=`<div class="result invalid">No usable guest records were identified.<div class="import-summary">${allIssues.slice(0,20).map(x=>'<div>'+escapeHtml(x)+'</div>').join('')}</div></div>`;
+   say('importMsg','No invitations were imported. Check that each row has a display name and invitation type.');return;
   }
-
-  const seenFile=new Set();
-  const seenExisting=existingGuestKeys();
-
-  const clean=[];
-  const duplicates=[];
-  const withinFile=[];
-
+  const seenFile=new Set(),seenExisting=existingGuestKeys(),clean=[],duplicates=[],withinFile=[];
   for(const rec of allRecords){
    const key=duplicateKey(rec.display_name);
-
-   if(!key){
-    allIssues.push(rec._source+': display name could not be cleaned.');
-    continue;
-   }
-
-   if(seenFile.has(key)){
-    withinFile.push(rec);
-    continue;
-   }
-
+   if(!key){allIssues.push(rec._source+': display name could not be cleaned.');continue;}
+   if(seenFile.has(key)){withinFile.push(rec);continue;}
    seenFile.add(key);
-
-   if(seenExisting.has(key)){
-    duplicates.push(rec);
-    continue;
-   }
-
-   clean.push({
-    type:rec.type,
-    display_name:rec.display_name
-   });
+   if(seenExisting.has(key)){duplicates.push(rec);continue;}
+   clean.push({type:rec.type,display_name:rec.display_name});
   }
-
   pendingImport=clean;
-
-  const singles=clean.filter(x=>x.type==='single').length;
-  const doubles=clean.filter(x=>x.type==='couple').length;
-
-  const issueHtml=allIssues.length
-   ?`
-    <div class="import-summary">
-     <strong>Rows requiring attention (${allIssues.length})</strong>
-     ${allIssues.slice(0,20).map(x=>'<div>'+escapeHtml(x)+'</div>').join('')}
-     ${allIssues.length>20?'<div>And '+(allIssues.length-20)+' more issue(s).</div>':''}
-    </div>`
-   :'';
-
-  const dupHtml=(duplicates.length||withinFile.length)
-   ?`
-    <div class="import-summary">
-     <strong>Duplicates skipped</strong>
-     <div>${duplicates.length} name(s) already exist in the invitation register.</div>
-     <div>${withinFile.length} repeated name(s) appeared more than once in this file.</div>
-     <div>Duplicates will not be overwritten.</div>
-    </div>`
-   :'';
-
+  const singles=clean.filter(x=>x.type==='single').length,doubles=clean.filter(x=>x.type==='couple').length;
+  const issueHtml=allIssues.length?`<div class="import-summary"><strong>Rows requiring attention (${allIssues.length})</strong>${allIssues.slice(0,20).map(x=>'<div>'+escapeHtml(x)+'</div>').join('')}${allIssues.length>20?'<div>And '+(allIssues.length-20)+' more issue(s).</div>':''}</div>`:'';
+  const dupHtml=(duplicates.length||withinFile.length)?`<div class="import-summary"><strong>Duplicates skipped</strong><div>${duplicates.length} name(s) already exist in the invitation register.</div><div>${withinFile.length} repeated name(s) appeared more than once in this file.</div><div>Duplicates will not be overwritten.</div></div>`:'';
   $('importPreview').innerHTML=`
    <div class="result ${clean.length?'valid':'warning'}">
-    <div style="font-size:28px">${clean.length}</div>
-    <div>New invitations ready to import</div>
-
-    <p class="muted">
-     ${singles} single invitation(s) · ${doubles} double invitation(s)
-    </p>
-
-    <div class="import-summary">
-     <div><strong>File:</strong> ${escapeHtml(file.name)}</div>
-     <div><strong>Worksheets analysed:</strong> ${workbook.SheetNames.length}</div>
-     ${sheetSummaries.map(s=>'<div>'+escapeHtml(s)+'</div>').join('')}
-     <div><strong>Valid source records:</strong> ${allRecords.length}</div>
-     <div><strong>Duplicates in existing register:</strong> ${duplicates.length}</div>
-     <div><strong>Repeated in uploaded file:</strong> ${withinFile.length}</div>
-     <div><strong>Rows needing correction:</strong> ${allIssues.length}</div>
-    </div>
-
-    ${dupHtml}
-    ${issueHtml}
-
-    <p class="muted">
-     No invitations have been saved yet. Only clean, new records will be submitted.
-    </p>
+   <div style="font-size:28px">${clean.length}</div><div>New invitations ready to import</div>
+   <p class="muted">${singles} single invitation(s) · ${doubles} double invitation(s)</p>
+   <div class="import-summary">
+   <div><strong>File:</strong> ${escapeHtml(file.name)}</div>
+   <div><strong>Worksheets analysed:</strong> ${workbook.SheetNames.length}</div>
+   ${sheetSummaries.map(s=>'<div>'+escapeHtml(s)+'</div>').join('')}
+   <div><strong>Valid source records:</strong> ${allRecords.length}</div>
+   <div><strong>Duplicates in existing register:</strong> ${duplicates.length}</div>
+   <div><strong>Repeated in uploaded file:</strong> ${withinFile.length}</div>
+   <div><strong>Rows needing correction:</strong> ${allIssues.length}</div>
+   </div>${dupHtml}${issueHtml}
+   <p class="muted">No invitations have been saved yet. Only clean, new records will be submitted.</p>
    </div>`;
-
-  if(clean.length){
-   $('confirmImportButton').classList.remove('hidden');
-  }
-
-  say(
-   'importMsg',
-   clean.length
-    ?'Review the results above, then confirm the import.'
-    :'No new invitations are ready. Check the issues and duplicates above.'
-  );
-
+  if(clean.length)$('confirmImportButton').classList.remove('hidden');
+  say('importMsg',clean.length?'Review the results above, then confirm the import.':'No new invitations are ready. Check the issues and duplicates above.');
  }catch(error){
   pendingImport=null;
-
-  $('importPreview').innerHTML=`
-   <div class="result invalid">
-    ${escapeHtml(error.message||'Unable to read this file.')}
-   </div>`;
-
-  say(
-   'importMsg',
-   'File analysis failed. Check that the file is a valid Excel, CSV, TSV, TXT, JSON or ODS file.'
-  );
-
- }finally{
-  $('previewImportButton').disabled=false;
- }
+  $('importPreview').innerHTML=`<div class="result invalid">${escapeHtml(error.message||'Unable to read this file.')}</div>`;
+  say('importMsg','File analysis failed. Check that the file is a valid Excel, CSV, TSV, TXT, JSON or ODS file.');
+ }finally{$('previewImportButton').disabled=false;}
 }
-
-/* SEND IMPORT TO SUPABASE */
-
 async function confirmImport(){
  if(role!=='admin'||!pendingImport?.length)return;
-
- $('confirmImportButton').disabled=true;
- $('previewImportButton').disabled=true;
-
+ $('confirmImportButton').disabled=true;$('previewImportButton').disabled=true;
  say('importMsg','Importing invitations. Please wait...');
-
- const rowsToImport=pendingImport.map(x=>({
-  type:x.type,
-  display_name:x.display_name
- }));
-
- const {data,error}=await sb.rpc('admin_import_cards',{
-  p_event_id:eventRow.id,
-  p_rows:rowsToImport
- });
-
- $('confirmImportButton').disabled=false;
- $('previewImportButton').disabled=false;
-
- if(error){
-  say('importMsg','Import failed: '+error.message);
-  return;
- }
-
+ const rowsToImport=pendingImport.map(x=>({type:x.type,display_name:x.display_name}));
+ const {data,error}=await sb.rpc('admin_import_cards',{p_event_id:eventRow.id,p_rows:rowsToImport});
+ $('confirmImportButton').disabled=false;$('previewImportButton').disabled=false;
+ if(error){say('importMsg','Import failed: '+error.message);return;}
  let count=0;
-
- if(typeof data==='number'){
-  count=data;
- }else if(Array.isArray(data)){
-  count=data.length;
- }else if(data&&typeof data==='object'){
-  count=Number(
-   data.imported_count??data.count??data.inserted_count??0
-  );
- }
-
- say(
-  'importMsg',
-  'Import request completed. Database reported '+
-  (count||'an unspecified number of')+
-  ' imported invitation(s). Refreshing the register.'
- );
-
- pendingImport=null;
- $('guestFile').value='';
- $('importPreview').innerHTML='';
- $('confirmImportButton').classList.add('hidden');
-
+ if(typeof data==='number')count=data;
+ else if(Array.isArray(data))count=data.length;
+ else if(data&&typeof data==='object')count=Number(data.imported_count??data.count??data.inserted_count??0);
+ say('importMsg','Import request completed. Database reported '+(count||'an unspecified number of')+' imported invitation(s). Refreshing the register.');
+ pendingImport=null;$('guestFile').value='';$('importPreview').innerHTML='';$('confirmImportButton').classList.add('hidden');
  await loadGuests();
 }
 
 /* INVITATION REGISTER */
-
 async function loadGuests(){
  if(role!=='admin'||!eventRow)return;
-
- const {data,error}=await sb.rpc('admin_list_cards',{
-  p_event_id:eventRow.id
- });
-
- if(error){
-  $('guestTable').textContent=error.message;
-  say('importMsg','Could not load invitation register.');
-  return;
- }
-
+ const {data,error}=await sb.rpc('admin_list_cards',{p_event_id:eventRow.id});
+ if(error){$('guestTable').textContent=error.message;say('importMsg','Could not load invitation register.');return;}
  guestCache=Array.isArray(data)?data:[];
-
+ const {data:cancelledData,error:cancelledError}=await sb.rpc('admin_cancelled_cards',{p_event_id:eventRow.id});
+ if(cancelledError){$('guestTable').textContent='Could not load cancellation status: '+cancelledError.message;return;}
+ const cancelledIds=new Set(Array.isArray(cancelledData)?cancelledData:[]);
+ guestCache=guestCache.map(card=>({...card,cancelled:cancelledIds.has(card.invitation_id)}));
  if(!guestCache.length){
   $('guestTable').innerHTML='<p class="muted">No invitations registered yet.</p>';
  }else{
   $('guestTable').innerHTML=`
-   <table>
-    <thead>
-     <tr>
-      <th>Display name</th>
-      <th>Type</th>
-      <th>Admitted</th>
-      <th>Remaining</th>
-      <th>Status</th>
-      <th>Card</th>
-     </tr>
-    </thead>
-    <tbody>
-     ${guestCache.map(card=>`
-      <tr>
-       <td>${escapeHtml(card.display_name)}</td>
-       <td>${escapeHtml(card.type)}</td>
-       <td>${Number(card.admitted_count||0)} / ${Number(card.admission_limit||1)}</td>
-       <td>${Number(card.remaining||0)}</td>
-       <td class="status">${escapeHtml(admissionStatus(card.status))}</td>
-       <td>
-        <button class="secondary" onclick="showInvitationCard('${escapeHtml(card.invitation_id)}')">
-         View
-        </button>
-       </td>
-      </tr>
-     `).join('')}
-    </tbody>
-   </table>`;
+  <table><thead><tr><th>Display name</th><th>Type</th><th>Admitted</th><th>Remaining</th><th>Status</th><th>Manage</th><th>Card</th></tr></thead>
+  <tbody>${guestCache.map(card=>`
+  <tr>
+  <td>${escapeHtml(card.display_name)}</td>
+  <td>${escapeHtml(card.type)}</td>
+  <td>${Number(card.admitted_count||0)} / ${Number(card.admission_limit||1)}</td>
+  <td>${Number(card.remaining||0)}</td>
+  <td class="status">${card.cancelled?'CANCELLED':escapeHtml(admissionStatus(card.status))}</td>
+  <td>
+  <button class="secondary" ${card.cancelled?'disabled':''} onclick="editInvitation('${escapeHtml(card.invitation_id)}')">Edit</button>
+  <button class="red" ${card.cancelled?'disabled':''} onclick="cancelInvitation('${escapeHtml(card.invitation_id)}')">Cancel</button>
+  </td>
+  <td><button class="secondary" onclick="showInvitationCard('${escapeHtml(card.invitation_id)}')">View</button></td>
+  </tr>`).join('')}</tbody></table>`;
  }
-
- $('electronicSelect').innerHTML=
-  '<option value="">Select invitation</option>'+
-  guestCache.map(card=>`
-   <option value="${escapeHtml(card.invitation_id)}">
-    ${escapeHtml(card.display_name)}
-   </option>
-  `).join('');
-
+ $('electronicSelect').innerHTML='<option value="">Select invitation</option>'+guestCache.map(card=>`<option value="${escapeHtml(card.invitation_id)}">${escapeHtml(card.display_name)}${card.cancelled?' · CANCELLED':''}</option>`).join('');
  say('importMsg',guestCache.length+' invitation card(s) registered.');
 }
 
-/* ATTENDANCE REPORT */
+/* EDIT DISPLAY NAME */
+async function editInvitation(invitationId){
+ if(role!=='admin')return;
+ const card=guestCache.find(item=>item.invitation_id===invitationId);
+ if(!card||card.cancelled)return;
+ const revised=prompt('Correct the invitation display name:',card.display_name||'');
+ if(revised===null)return;
+ const name=revised.trim();
+ if(name.length<2){alert('Please enter a valid display name.');return;}
+ const {error}=await sb.rpc('admin_update_card',{p_invitation_id:invitationId,p_display_name:name});
+ if(error){alert('Could not update invitation: '+error.message);return;}
+ await loadGuests();say('createMsg','Invitation name updated successfully.');
+}
 
+/* CANCEL INVITATION */
+async function cancelInvitation(invitationId){
+ if(role!=='admin')return;
+ const card=guestCache.find(item=>item.invitation_id===invitationId);
+ if(!card||card.cancelled)return;
+ const admitted=Number(card.admitted_count||0);
+ const warning=admitted>0?' This invitation already has '+admitted+' admission(s); its history will be retained.':'';
+ if(!confirm('Cancel the invitation for '+card.display_name+'? Its QR code will no longer admit anyone.'+warning))return;
+ const {error}=await sb.rpc('admin_cancel_card',{p_invitation_id:invitationId});
+ if(error){alert('Could not cancel invitation: '+error.message);return;}
+ await loadGuests();say('createMsg','Invitation cancelled. Its record and admission history have been retained.');
+}
+
+/* ATTENDANCE REPORT */
 function downloadAttendance(){
  if(role!=='admin')return;
-
- if(!guestCache.length){
-  say('importMsg','No invitation records available.');
-  return;
- }
-
- const rows=[[
-  'Display name',
-  'Invitation type',
-  'Admission capacity',
-  'Admitted count',
-  'Remaining',
-  'Status',
-  'Admission number',
-  'Admission time',
-  'Staff user',
-  'Device'
- ]];
-
+ if(!guestCache.length){say('importMsg','No invitation records available.');return;}
+ const rows=[['Display name','Invitation type','Admission capacity','Admitted count','Remaining','Status','Admission number','Admission time','Staff user','Device']];
  guestCache.forEach(card=>{
   const history=Array.isArray(card.admissions)?card.admissions:[];
-
   if(!history.length){
-   rows.push([
-    card.display_name,
-    card.type,
-    card.admission_limit,
-    card.admitted_count,
-    card.remaining,
-    card.status,
-    '',
-    '',
-    '',
-    ''
-   ]);
+   rows.push([card.display_name,card.type,card.admission_limit,card.admitted_count,card.remaining,card.cancelled?'CANCELLED':card.status,'','','','']);
   }else{
-   history.forEach(item=>{
-    rows.push([
-     card.display_name,
-     card.type,
-     card.admission_limit,
-     card.admitted_count,
-     card.remaining,
-     card.status,
-     item.admission_number,
-     item.admitted_at||'',
-     item.admitted_by||'',
-     item.device_label||''
-    ]);
-   });
+   history.forEach(item=>rows.push([card.display_name,card.type,card.admission_limit,card.admitted_count,card.remaining,card.cancelled?'CANCELLED':card.status,item.admission_number,item.admitted_at||'',item.admitted_by||'',item.device_label||'']));
   }
  });
-
- const csv=rows.map(row=>
-  row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')
- ).join('\r\n');
-
- const blob=new Blob(['\uFEFF',csv],{
-  type:'text/csv;charset=utf-8;'
- });
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
-
- a.href=url;
- a.download='Wedding_Attendance_Report.csv';
- a.click();
-
- URL.revokeObjectURL(url);
+ const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Wedding_Attendance_Report.csv';a.click();URL.revokeObjectURL(url);
 }
 
 /* ELECTRONIC INVITATION CARD */
-
 async function previewElectronic(){
  const id=$('electronicSelect').value;
-
- if(!id){
-  say('createMsg','Select an invitation first.');
-  return;
- }
-
+ if(!id){say('createMsg','Select an invitation first.');return;}
  await showInvitationCard(id);
 }
-
 async function showInvitationCard(invitationId){
  if(role!=='admin')return;
-
  let card=guestCache.find(item=>item.invitation_id===invitationId);
-
- if(!card){
-  await loadGuests();
-  card=guestCache.find(item=>item.invitation_id===invitationId);
- }
-
- if(!card){
-  say('createMsg','Invitation could not be found.');
-  return;
- }
-
- const invitationUrl=
-  location.origin+
-  location.pathname+
-  '?invite='+
-  encodeURIComponent(card.invitation_code);
-
- const capacity=Number(card.admission_limit||1);
-
+ if(!card){await loadGuests();card=guestCache.find(item=>item.invitation_id===invitationId);}
+ if(!card){say('createMsg','Invitation could not be found.');return;}
+ const invitationUrl=location.origin+location.pathname+'?invite='+encodeURIComponent(card.invitation_code);
+ const capacity=Number(card.admission_limit||1),isCancelled=!!card.cancelled;
  $('electronicCard').innerHTML=`
-  <div class="invite">
-   <div class="small">T O G E T H E R&nbsp; W I T H&nbsp; T H E I R&nbsp; F A M I L I E S</div>
-
-   <div style="font-size:13px;line-height:1.7;margin-top:18px;color:#34424c">
-    JOYFULLY INVITE YOU TO CELEBRATE THE WEDDING OF
-   </div>
-
-   <div class="names">
-    Alfred F. Mhina<br>&amp;<br>Theresia P. Marcel
-   </div>
-
-   <div class="guestname">${escapeHtml(card.display_name)}</div>
-
-   <div style="font-size:18px;line-height:1.5;margin:18px 0;color:#35434d">
-    5 DECEMBER 2026
-   </div>
-
-   <div class="details">
-    <strong>WEDDING CEREMONY</strong><br>
-    Ukombozi Church<br>
-    Tegeta Skanka<br><br>
-
-    <strong>WEDDING CELEBRATIONS</strong><br>
-    BANORA LTD Hall<br>
-    Survey Mlalakuwa<br>
-    Opposite Mlimani City Village<br>
-    Dar es Salaam
-   </div>
-
-   <div id="electronicQr" class="qr"></div>
-
-   <div class="small">
-    Y O U R&nbsp; P E R S O N A L&nbsp; I N V I T A T I O N<br>
-    P L E A S E&nbsp; P R E S E N T&nbsp; A T&nbsp; T H E&nbsp; E N T R A N C E
-   </div>
-
-   <p style="font:12px system-ui;margin-top:16px;color:#52616b">
-    Invitation capacity: ${capacity} person(s)
-   </p>
-  </div>
-
-  <div style="text-align:center">
-   <button onclick="window.print()">Print / Save invitation</button>
-  </div>`;
-
- new QRCode($('electronicQr'),{
-  text:invitationUrl,
-  width:170,
-  height:170,
-  correctLevel:QRCode.CorrectLevel.H
- });
-
- $('electronicCard').scrollIntoView({
-  behavior:'smooth',
-  block:'start'
- });
+ <div class="invite">
+ ${isCancelled?'<div style="border:2px solid #b42318;color:#b42318;padding:9px;font:800 16px system-ui;letter-spacing:2px;margin-bottom:15px">CANCELLED · NOT VALID FOR ADMISSION</div>':''}
+ <div class="small">T O G E T H E R&nbsp; W I T H&nbsp; T H E I R&nbsp; F A M I L I E S</div>
+ <div style="font-size:13px;line-height:1.7;margin-top:18px;color:#34424c">JOYFULLY INVITE YOU TO CELEBRATE THE WEDDING OF</div>
+ <div class="names">Alfred F. Mhina<br>&amp;<br>Theresia P. Marcel</div>
+ <div class="guestname">${escapeHtml(card.display_name)}</div>
+ <div style="font-size:18px;line-height:1.5;margin:18px 0;color:#35434d">5 DECEMBER 2026</div>
+ <div class="details">
+ <strong>WEDDING CEREMONY</strong><br>Ukombozi Church<br>Tegeta Skanka<br><br>
+ <strong>WEDDING CELEBRATIONS</strong><br>BANORA LTD Hall<br>Survey Mlalakuwa<br>Opposite Mlimani City Village<br>Dar es Salaam
+ </div>
+ <div id="electronicQr" class="qr"></div>
+ <div class="small">Y O U R&nbsp; P E R S O N A L&nbsp; I N V I T A T I O N<br>P L E A S E&nbsp; P R E S E N T&nbsp; A T&nbsp; T H E&nbsp; E N T R A N C E</div>
+ <p style="font:12px system-ui;margin-top:16px;color:#52616b">Invitation capacity: ${capacity} person(s)</p>
+ </div>
+ <div style="text-align:center"><button onclick="window.print()">Print / Save invitation</button></div>`;
+ if(isCancelled){
+  $('electronicQr').innerHTML='<div style="padding:15px;border:1px dashed #b42318;color:#b42318;font:700 13px system-ui">QR INVALIDATED</div>';
+ }else{
+  new QRCode($('electronicQr'),{text:invitationUrl,width:170,height:170,correctLevel:QRCode.CorrectLevel.H});
+ }
+ $('electronicCard').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 /* START APPLICATION */
-
 (async function boot(){
  try{
   const {data,error}=await sb.auth.getSession();
-
-  if(error){
-   say('authMsg','Could not restore your session. Please sign in again.');
-   return;
-  }
-
-  if(data.session){
-   await initApp();
-  }
-
- }catch(error){
-  say('authMsg','Connection problem. Check your internet connection and reload.');
- }
+  if(error){say('authMsg','Could not restore your session. Please sign in again.');return;}
+  if(data.session)await initApp();
+ }catch(error){say('authMsg','Connection problem. Check your internet connection and reload.');}
 })();
-
 if('serviceWorker' in navigator){
- window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('/sw.js')
-   .catch(error=>console.warn('Offline support unavailable:',error));
- });
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(error=>console.warn('Offline support unavailable:',error));});
 }
 </script>
 </body>
