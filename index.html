@@ -41,8 +41,77 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{text-align:left;padding:10px;border-bottom:1px solid #e6eaed}
 th{background:#f5f7f8}
 .status{font-size:12px;font-weight:750}
-.invite{width:100%;max-width:430px;min-height:650px;margin:18px auto;padding:34px 24px 38px;text-align:center;background:#fff;border:1px solid #d8c29d;font-family:Georgia,"Times New Roman",serif;color:#273744;position:relative}
-.invite:before{content:"";position:absolute;inset:8px;border:1px solid #eadfc9;pointer-events:none}
+
+/* Wedding invitation card */
+.invite{
+ width:100%;
+ max-width:430px;
+ min-height:650px;
+ margin:18px auto;
+ padding:34px 24px 38px;
+ text-align:center;
+ background:radial-gradient(circle at 50% 0%,#fffdf7 0%,#fff 48%,#fffdf8 100%);
+ border:2px solid #c49a42;
+ font-family:Georgia,"Times New Roman",serif;
+ color:#273744;
+ position:relative;
+ overflow:hidden;
+}
+.invite:before{
+ content:"";
+ position:absolute;
+ inset:9px;
+ border:1px solid #d6b779;
+ pointer-events:none;
+ z-index:2;
+}
+
+/* Elegant gold floral frame */
+.floral-border{
+ position:absolute;
+ inset:10px;
+ z-index:3;
+ pointer-events:none;
+ color:#b58b4a;
+}
+.floral-border .flower{
+ position:absolute;
+ font-family:Georgia,serif;
+ color:#b58b4a;
+ text-shadow:0 1px 1px #ead9b5;
+ line-height:1;
+}
+.floral-border .tl{top:0;left:0;font-size:30px}
+.floral-border .tr{top:0;right:0;font-size:30px}
+.floral-border .bl{bottom:0;left:0;font-size:30px}
+.floral-border .br{bottom:0;right:0;font-size:30px}
+.floral-border .topline,
+.floral-border .bottomline{
+ position:absolute;
+ left:36px;
+ right:36px;
+ text-align:center;
+ font-size:15px;
+ letter-spacing:5px;
+ color:#b58b4a;
+ white-space:nowrap;
+}
+.floral-border .topline{top:7px}
+.floral-border .bottomline{bottom:7px}
+.floral-border .leftline,
+.floral-border .rightline{
+ position:absolute;
+ top:45px;
+ bottom:45px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-around;
+ font-size:14px;
+ color:#b58b4a;
+}
+.floral-border .leftline{left:1px}
+.floral-border .rightline{right:1px}
+
 .couple-photo{
  width:220px;height:220px;max-width:72%;
  margin:4px auto 12px;border-radius:50%;
@@ -60,6 +129,7 @@ th{background:#f5f7f8}
 .history{text-align:left;font-size:13px;font-weight:400;margin-top:12px}
 .history div{padding:7px 0;border-bottom:1px solid #e5e5e5}
 .import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:12px}
+
 @page{size:148mm 210mm;margin:0}
 @media print{
  html,body{width:148mm!important;height:210mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
@@ -77,6 +147,7 @@ th{background:#f5f7f8}
  #electronicCard .invite .qr{margin:5px auto!important}
  #electronicCard .invite .qr img,#electronicCard .invite .qr canvas{width:95px!important;height:95px!important}
  #electronicCard .invite p{font-size:10px!important;margin:5px 0!important}
+ #electronicCard .invite .floral-border{display:block!important}
 }
 @media(max-width:560px){.top h1{font-size:23px}.guest-actions button{flex:1}.invite{padding:30px 18px;min-height:620px}.invite .names{font-size:27px}}
 </style>
@@ -143,7 +214,6 @@ th{background:#f5f7f8}
 <p id="importMsg" class="muted"></p>
 <hr>
 <h3>Registered invitations</h3>
-
 <p class="muted">Edit corrects a guest's display name. Cancel invalidates the invitation QR code but retains its record and admission history.</p>
 <button class="secondary" onclick="loadGuests()">Refresh invitation register</button>
 <button class="secondary" onclick="downloadAttendance()">Export attendance CSV</button>
@@ -527,6 +597,16 @@ async function showInvitationCard(invitationId){
  const capacity=Number(card.admission_limit||1),isCancelled=!!card.cancelled;
  $('electronicCard').innerHTML=`
  <div class="invite">
+ <div class="floral-border" aria-hidden="true">
+   <span class="flower tl">❀</span>
+   <span class="flower tr">❀</span>
+   <span class="flower bl">❀</span>
+   <span class="flower br">❀</span>
+   <span class="topline">❁ ❀ ❁ ❀ ❁ ❀ ❁</span>
+   <span class="bottomline">❁ ❀ ❁ ❀ ❁ ❀ ❁</span>
+   <span class="leftline"><span>✿</span><span>❀</span><span>✿</span><span>❀</span></span>
+   <span class="rightline"><span>✿</span><span>❀</span><span>✿</span><span>❀</span></span>
+ </div>
  ${isCancelled?'<div style="border:2px solid #b42318;color:#b42318;padding:9px;font:800 16px system-ui;letter-spacing:2px;margin-bottom:15px">CANCELLED · NOT VALID FOR ADMISSION</div>':''}
  <div class="couple-photo" role="img" aria-label="Alfredy and Theresia"></div>
  <div class="small">T O G E T H E R&nbsp; W I T H&nbsp; T H E I R&nbsp; F A M I L I E S</div>
@@ -535,8 +615,14 @@ async function showInvitationCard(invitationId){
  <div class="guestname">${escapeHtml(card.display_name)}</div>
  <div style="font-size:18px;line-height:1.5;margin:18px 0;color:#35434d">5 DECEMBER 2026</div>
  <div class="details">
- <strong>WEDDING CEREMONY</strong><br>Ukombozi Church<br>Tegeta Skanka<br><br>
- <strong>WEDDING CELEBRATIONS</strong><br>BANORA LTD Hall<br>Survey Mlalakuwa<br>Opposite Mlimani City Village<br>Dar es Salaam
+ <strong>WEDDING CEREMONY · 12:00 NOON</strong><br>
+ Ukombozi Church<br>
+ Tegeta Skanka<br><br>
+ <strong>WEDDING CELEBRATIONS · 6:00 PM</strong><br>
+ BANORA LTD Hall<br>
+ Survey Mlalakuwa<br>
+ Opposite Mlimani City Village<br>
+ Dar es Salaam
  </div>
  <div id="electronicQr" class="qr"></div>
  <div class="small">Y O U R&nbsp; P E R S O N A L&nbsp; I N V I T A T I O N<br>P L E A S E&nbsp; P R E S E N T&nbsp; A T&nbsp; T H E&nbsp; E N T R A N C E</div>
