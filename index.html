@@ -43,6 +43,14 @@ th{background:#f5f7f8}
 .status{font-size:12px;font-weight:750}
 .invite{width:100%;max-width:430px;min-height:650px;margin:18px auto;padding:34px 24px 38px;text-align:center;background:#fff;border:1px solid #d8c29d;font-family:Georgia,"Times New Roman",serif;color:#273744;position:relative}
 .invite:before{content:"";position:absolute;inset:8px;border:1px solid #eadfc9;pointer-events:none}
+
+/* COUPLE PHOTO EMBEDDED DIRECTLY IN THE CARD */
+.couple-photo{
+ width:220px;height:220px;max-width:72%;
+ margin:4px auto 12px;border-radius:50%;
+ background:#168bd8 url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDACweISchHCwnJCcyLyw1Qm9IQj09QohhZlBvoY2ppp6Nm5ixx//Ysbzxv5ib3v/g8f//////rNX/////////////2wBDAS8yMkI6QoJISIL/t5u3////////////////////////////////////////////////////////////////////wAARCABXAFoDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAEDBAUCBv/EADIQAAIBAwIEAwYFBQAAAAAAAAECAAMRIRIxBEFRYQUTIjI0cXKRoRQjM1LBJEJigbH/xAAYAQADAQEAAAAAAAAAAAAAAAABAgMEAP/EAB8RAAICAwEAAwEAAAAAAAAAAAABAhEDITESIjJBUf/aAAwDAQACEQMRAD8A0GQoQUPp5iQVeK8s2GT/ANnXEVdCBRlzsJVC6SWJu53PT4QRh60uAlJLvQYvVzVYqv7F/mI1GTFJAo6zobzqmQQbkZjT+CpAxr3tkYJOWjtO1sTiIjMfHNvTBlxpbRzadBmXAJt0ihLNJ9IcEQGNx6G6jadU+IdWC1PryMUCARYi4kpY0ykZtF06mUaW0i+Y/KTrK/D1fLIRzdDseksae8i4q/kVUn+FE3LF29pvsIQ3jmpKjO3Ym2nKABwSR/szuRZV7fxI5k+l8ElwmRFJuOfOctlhbaMtYXvYdIgwJsd94sI7KZJUhxRwmkxihHCccLGx2jDcQBYNjlmEUVxsKdDhCVK9ZvMZVNgOkY5KyxUrJT9o56CRBzWDNawW33lXc5mj4XT1061wCGsCJOfC0Ek7IVsB6rkx8aDTampw2m5tymhR4VUJJsW5dpneI2/FsByAEnj6Um1WiFeIqKd7jvJhxDFfYz2zK1MAuL7XmmKICxsk3HSFhBS6VBXb+4ADuLSZHD8iD0MlSkrAjcc5VQeVVK43tEhkd7GnjVaJ4o4TSZAlCob1W+M0Jmv+ofiYGPADNbwgf07fNMma3hPuzfNEnwqi9MHjG1cVVP8AlN61szzlU6qjHqTFx9OkdUV1Oo7zRAVCxHM5meqlVBB9TbS7SdKtLVex5g9ZPK7ZbGqRJSUKSQbdRKnEVAnEWUC+5+Mt4Gopk2uZmUPU2p7jpiTQz/heRg63G0ch4cnN5PNWOXpGPJHy9BMt979DL1F9PoY75Uyi5BJEN2gxVM6O15reEfoP80yFzTE1/CPdm+aLLg6LjelGPaedUF6lgLmeiqi9JgP2mYlOmVpXCklvsIIOkwslXhy1NUsGYdDiOgAnEMmn0lR9Y9K0KRKs6kixEhdmRQVqAm2kdpOSKRLdQFANIuvMDnK9VFDAU9VmORad0qBpUtbVL2za85WtVCFvTfYTvKSoN3s7pqiiyEHr2klj0nIAVRUcjU2ALyErWub1bdr7SkWoqjPNOUjhKlJVVnp1NLeybiQ1zSc/lBlJ3vbMITktDPpGlwtj1mx4V7sfmMITn9QrpdY2W8oIWpcQVIBVdoQioJy/Fq7ElMLgTikaFarYjAOcQhCgvSJ+JNIgIMXkWijRTVp1KMdzCED/AAC4yOtVoYe1Qm2NsSv5tLo/1EISjgicZaP/2Q==") center 42%/cover no-repeat;
+ border:3px solid #c49a42;box-shadow:0 0 0 4px #e8d7a9
+}
 .invite .names{font-size:30px;line-height:1.28;font-weight:400;color:#927347;margin:22px 0 20px}
 .invite .small{font:11px/1.8 system-ui;letter-spacing:2px;color:#34424c}
 .invite .guestname{font:18px system-ui;font-weight:750;color:#34424c;margin:20px 0 18px}
@@ -53,73 +61,56 @@ th{background:#f5f7f8}
 .foot{text-align:center;color:#68747d;font-size:12px;padding:20px}
 .history{text-align:left;font-size:13px;font-weight:400;margin-top:12px}
 .history div{padding:7px 0;border-bottom:1px solid #e5e5e5}
-.import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}
+.import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:12px}
 
 /* A5 PORTRAIT PDF PRINT LAYOUT */
-@page{
- size:148mm 210mm;
- margin:0;
-}
+@page{size:148mm 210mm;margin:0}
 @media print{
  html,body{
-  width:148mm!important;
-  height:210mm!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:hidden!important;
-  background:#fff!important;
+  width:148mm!important;height:210mm!important;
+  margin:0!important;padding:0!important;
+  overflow:hidden!important;background:#fff!important
  }
  body *{visibility:hidden!important}
  #electronicCard{
-  position:static!important;
-  display:block!important;
-  width:148mm!important;
-  height:210mm!important;
-  max-width:none!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:hidden!important;
+  position:static!important;display:block!important;
+  width:148mm!important;height:210mm!important;
+  max-width:none!important;margin:0!important;padding:0!important;
+  overflow:hidden!important
  }
- #electronicCard .invite,
- #electronicCard .invite *{
-  visibility:visible!important;
- }
+ #electronicCard .invite,#electronicCard .invite *{visibility:visible!important}
  #electronicCard .invite{
-  position:fixed!important;
-  left:0!important;
-  top:0!important;
-  width:148mm!important;
-  height:210mm!important;
-  min-height:0!important;
-  max-width:none!important;
-  margin:0!important;
-  padding:14mm 11mm!important;
-  box-sizing:border-box!important;
-  overflow:hidden!important;
-  box-shadow:none!important;
-  break-inside:avoid!important;
+  position:fixed!important;left:0!important;top:0!important;
+  width:148mm!important;height:210mm!important;
+  min-height:0!important;max-width:none!important;
+  margin:0!important;padding:14mm 11mm!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  box-shadow:none!important;break-inside:avoid!important;
   page-break-inside:avoid!important;
   -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important;
+  print-color-adjust:exact!important
  }
  #electronicCard>div:not(.invite){display:none!important}
- #electronicCard .invite .names{font-size:27px!important}
- #electronicCard .invite .guestname{
-  font-size:16px!important;
-  margin:12px 0!important;
- }
- #electronicCard .invite .details{
-  font-size:12px!important;
-  line-height:1.55!important;
-  margin:12px 0!important;
- }
- #electronicCard .invite .qr{margin:10px auto!important}
- #electronicCard .invite .qr img,
- #electronicCard .invite .qr canvas{
-  width:135px!important;
-  height:135px!important;
- }
  #electronicCard button{display:none!important}
+
+ /* A5 PHOTO AND CONTENT FIT */
+ #electronicCard .invite .couple-photo{
+  width:32mm;height:32mm;max-width:none;
+  margin:0 auto 2mm;border-width:1px;box-shadow:none
+ }
+ #electronicCard .invite .small{font-size:9px!important;line-height:1.35!important}
+ #electronicCard .invite .names{
+  font-size:22px!important;line-height:1.12!important;
+  margin:5px 0 7px!important
+ }
+ #electronicCard .invite .guestname{font-size:14px!important;margin:5px 0!important}
+ #electronicCard .invite .details{
+  font-size:10px!important;line-height:1.28!important;margin:6px 0!important
+ }
+ #electronicCard .invite .qr{margin:5px auto!important}
+ #electronicCard .invite .qr img,
+ #electronicCard .invite .qr canvas{width:95px!important;height:95px!important}
+ #electronicCard .invite p{font-size:10px!important;margin:5px 0!important}
 }
 @media(max-width:560px){
  .top h1{font-size:23px}
@@ -283,13 +274,10 @@ function showGateMessage(type,title,detail){
 async function verifyInvitation(token){
  if(!['admin','gate'].includes(role)){showGateMessage('invalid','STAFF SIGN-IN REQUIRED','Sign in with an authorised staff account.');return;}
  currentGateCard=null;$('gateResult').innerHTML='';say('scanInfo','Checking invitation...');
-
- // Check cancellation before displaying admission controls.
  const {data:statusData,error:statusError}=await sb.rpc('get_invitation_status',{p_code:token});
  if(statusError){showGateMessage('invalid','VERIFICATION FAILED',statusError.message);return;}
  if(!statusData||!statusData.invitation_id){showGateMessage('invalid','INVALID INVITATION','This electronic invitation is not registered.');return;}
  if(statusData.status==='cancelled'){showGateMessage('invalid','INVITATION CANCELLED','This invitation has been cancelled. Admission is not permitted.');return;}
-
  const {data,error}=await sb.rpc('get_gate_invitation',{p_code:token});
  if(error){showGateMessage('invalid','VERIFICATION FAILED',error.message);return;}
  if(!data||!data.invitation_id){showGateMessage('invalid','INVALID INVITATION','This electronic invitation is not registered.');return;}
@@ -599,6 +587,7 @@ async function showInvitationCard(invitationId){
  $('electronicCard').innerHTML=`
  <div class="invite">
  ${isCancelled?'<div style="border:2px solid #b42318;color:#b42318;padding:9px;font:800 16px system-ui;letter-spacing:2px;margin-bottom:15px">CANCELLED · NOT VALID FOR ADMISSION</div>':''}
+ <div class="couple-photo" role="img" aria-label="Alfredy and Theresia"></div>
  <div class="small">T O G E T H E R&nbsp; W I T H&nbsp; T H E I R&nbsp; F A M I L I E S</div>
  <div style="font-size:13px;line-height:1.7;margin-top:18px;color:#34424c">JOYFULLY INVITE YOU TO CELEBRATE THE WEDDING OF</div>
  <div class="names">Alfred F. Mhina<br>&amp;<br>Theresia P. Marcel</div>
