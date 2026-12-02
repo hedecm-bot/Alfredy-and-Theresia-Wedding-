@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -83,7 +82,7 @@ th{background:#f5f7f8}
 .foot{text-align:center;color:#68747d;font-size:12px;padding:20px}
 .history{text-align:left;font-size:13px;font-weight:400;margin-top:12px}
 .history div{padding:7px 0;border-bottom:1px solid #e5e5e5}
-.import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:12px}
+.import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px}
 
 /* Export and batch print */
 .export-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px auto}
@@ -225,6 +224,89 @@ function say(id,message){$(id).textContent=message;}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function admissionStatus(status){if(status==='fully_admitted')return 'FULLY ADMITTED';if(status==='partially_admitted')return 'PARTIALLY ADMITTED';return 'NOT YET ADMITTED';}
 function setDefaultCapacity(){$('newAdmissionLimit').value=$('inviteType').value==='single'?'1':'2';}
+
+/* Reliable external library loading with fallback CDNs */
+const libraryLoadPromises={};
+
+function loadScriptWithFallback(name,urls,test){
+ if(test())return Promise.resolve();
+ if(libraryLoadPromises[name])return libraryLoadPromises[name];
+
+ libraryLoadPromises[name]=(async()=>{
+  let lastError=null;
+
+  for(const url of urls){
+   try{
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement('script');
+     let finished=false;
+     const timer=setTimeout(()=>{
+      if(finished)return;
+      finished=true;
+      script.remove();
+      reject(new Error('Loading timed out: '+url));
+     },20000);
+
+     script.src=url;
+     script.async=true;
+     script.crossOrigin='anonymous';
+
+     script.onload=()=>{
+      if(finished)return;
+      finished=true;
+      clearTimeout(timer);
+      if(test())resolve();
+      else reject(new Error(name+' loaded but its library interface was not found.'));
+     };
+
+     script.onerror=()=>{
+      if(finished)return;
+      finished=true;
+      clearTimeout(timer);
+      script.remove();
+      reject(new Error('Could not load '+url));
+     };
+
+     document.head.appendChild(script);
+    });
+
+    if(test())return;
+   }catch(error){
+    lastError=error;
+    console.warn(name+' source failed:',url,error);
+   }
+  }
+
+  throw new Error(name+' could not be loaded from the available sources. '+(lastError?.message||'Check the network connection or CDN access.'));
+ })().catch(error=>{
+  delete libraryLoadPromises[name];
+  throw error;
+ });
+
+ return libraryLoadPromises[name];
+}
+
+async function ensurePdfLibraries(){
+ await loadScriptWithFallback('html2canvas',[
+  'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+  'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+  'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'
+ ],()=>typeof window.html2canvas==='function');
+
+ await loadScriptWithFallback('jsPDF',[
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
+  'https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js'
+ ],()=>typeof window.jspdf?.jsPDF==='function');
+}
+
+async function ensureZipLibrary(){
+ await loadScriptWithFallback('JSZip',[
+  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+  'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+  'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
+ ],()=>typeof window.JSZip==='function');
+}
 
 async function signIn(){
  const email=$('email').value.trim(),password=$('password').value;
@@ -458,65 +540,153 @@ async function waitForImages(root){
  await Promise.all(images.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;})));
  await wait(250);
 }
+
+/* Updated PDF creation: load dependencies before rendering */
 async function createPdfBlob(card){
- if(!window.html2canvas||!window.jspdf?.jsPDF)throw new Error('PDF libraries did not load. Check your internet connection and reload the page.');
  const area=$('bulkRenderArea');
- area.innerHTML=invitationMarkup(card,'pdfQr_'+card.invitation_id.replace(/-/g,''));
- const invite=area.querySelector('.invite');
- const qr=area.querySelector('.qr');
- renderQr(qr,card);
- await wait(350);await waitForImages(invite);
- const canvas=await html2canvas(invite,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
- const image=canvas.toDataURL('image/jpeg',0.96);
- const {jsPDF}=window.jspdf;
- const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:[148,210],compress:true});
- pdf.addImage(image,'JPEG',0,0,148,210,undefined,'FAST');
- area.innerHTML='';
- return pdf.output('blob');
+
+ try{
+  await ensurePdfLibraries();
+
+  if(typeof window.html2canvas!=='function')throw new Error('html2canvas is unavailable after loading attempts.');
+  if(typeof window.jspdf?.jsPDF!=='function')throw new Error('jsPDF is unavailable after loading attempts.');
+
+  area.innerHTML=invitationMarkup(card,'pdfQr_'+card.invitation_id.replace(/-/g,''));
+  const invite=area.querySelector('.invite');
+  const qr=area.querySelector('.qr');
+
+  renderQr(qr,card);
+  await wait(350);
+  await waitForImages(invite);
+
+  const canvas=await window.html2canvas(invite,{
+   scale:2,
+   backgroundColor:'#fff',
+   useCORS:true,
+   logging:false,
+   allowTaint:false
+  });
+
+  const image=canvas.toDataURL('image/jpeg',0.96);
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({
+   orientation:'portrait',
+   unit:'mm',
+   format:[148,210],
+   compress:true
+  });
+
+  pdf.addImage(image,'JPEG',0,0,148,210,undefined,'FAST');
+
+  return pdf.output('blob');
+ }finally{
+  area.innerHTML='';
+ }
 }
+
 async function downloadOneInvitation(invitationId){
  if(role!=='admin')return;
  let card=guestCache.find(x=>x.invitation_id===invitationId);
  if(!card){await loadGuests();card=guestCache.find(x=>x.invitation_id===invitationId);}
  if(!card){alert('Invitation could not be found.');return;}
  if(card.cancelled){alert('This invitation has been cancelled and cannot be exported.');return;}
+
  const button=document.getElementById('downloadCurrentPdfButton');
  if(button)button.disabled=true;
- say('bulkExportStatus','Preparing PDF for '+card.display_name+'...');
+ say('bulkExportStatus','Checking PDF tools and preparing '+card.display_name+'...');
+
  try{
-  const blob=await createPdfBlob(card),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=safeFilename(card.display_name)+'.pdf';document.body.appendChild(a);a.click();a.remove();
+  const blob=await createPdfBlob(card);
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=safeFilename(card.display_name)+'.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),3000);
   say('bulkExportStatus','PDF created: '+a.download);
- }catch(error){alert('PDF export failed: '+error.message);say('bulkExportStatus','PDF export failed.');}
- finally{if(button)button.disabled=false;$('bulkRenderArea').innerHTML='';}
+ }catch(error){
+  console.error('Single PDF export error:',error);
+  alert('PDF export failed: '+error.message);
+  say('bulkExportStatus','PDF export failed: '+error.message);
+ }finally{
+  if(button)button.disabled=false;
+  $('bulkRenderArea').innerHTML='';
+ }
 }
+
 async function downloadAllInvitations(){
  if(role!=='admin')return;
+
  const active=guestCache.filter(card=>!card.cancelled);
  if(!active.length){say('bulkExportStatus','There are no active invitations to download.');return;}
- if(!window.JSZip){say('bulkExportStatus','ZIP library did not load. Check your internet connection and reload.');return;}
+
  const button=$('bulkDownloadButton'),printButton=$('bulkPrintButton');
- button.disabled=true;printButton.disabled=true;
- const zip=new JSZip(),usedNames=new Set();
+ button.disabled=true;
+ printButton.disabled=true;
+
  try{
+  say('bulkExportStatus','Checking PDF and ZIP tools...');
+
+  await ensurePdfLibraries();
+  await ensureZipLibrary();
+
+  const zip=new window.JSZip();
+  const usedNames=new Set();
+
   for(let i=0;i<active.length;i++){
    const card=active[i];
+
    say('bulkExportStatus',`Creating PDF ${i+1} of ${active.length}: ${card.display_name}`);
+
    const blob=await createPdfBlob(card);
-   let filename=safeFilename(card.display_name),candidate=filename+'.pdf',counter=2;
-   while(usedNames.has(candidate.toLowerCase())){candidate=filename+'_'+counter+'.pdf';counter++;}
-   usedNames.add(candidate.toLowerCase());zip.file(candidate,blob);
+
+   let filename=safeFilename(card.display_name);
+   let candidate=filename+'.pdf';
+   let counter=2;
+
+   while(usedNames.has(candidate.toLowerCase())){
+    candidate=filename+'_'+counter+'.pdf';
+    counter++;
+   }
+
+   usedNames.add(candidate.toLowerCase());
+   zip.file(candidate,blob);
   }
+
   say('bulkExportStatus','Compressing '+active.length+' invitation PDFs into one ZIP file...');
-  const zipBlob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:5}});
-  const url=URL.createObjectURL(zipBlob),a=document.createElement('a');
-  a.href=url;a.download='Alfred_And_Theresia_All_Active_Invitations.zip';document.body.appendChild(a);a.click();a.remove();
+
+  const zipBlob=await zip.generateAsync({
+   type:'blob',
+   compression:'DEFLATE',
+   compressionOptions:{level:5}
+  });
+
+  const url=URL.createObjectURL(zipBlob);
+  const a=document.createElement('a');
+
+  a.href=url;
+  a.download='Alfred_And_Theresia_All_Active_Invitations.zip';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
   setTimeout(()=>URL.revokeObjectURL(url),5000);
+
   say('bulkExportStatus','Finished. '+active.length+' separate invitation PDFs are in the ZIP file.');
- }catch(error){console.error(error);say('bulkExportStatus','Bulk download stopped: '+error.message);alert('Bulk download could not be completed: '+error.message);}
- finally{button.disabled=false;printButton.disabled=false;$('bulkRenderArea').innerHTML='';}
+
+ }catch(error){
+  console.error('Bulk download error:',error);
+  say('bulkExportStatus','Bulk download stopped: '+error.message);
+  alert('Bulk download could not be completed: '+error.message);
+ }finally{
+  button.disabled=false;
+  printButton.disabled=false;
+  $('bulkRenderArea').innerHTML='';
+ }
 }
+
 async function printAllInvitations(){
  if(role!=='admin')return;
  const active=guestCache.filter(card=>!card.cancelled);
