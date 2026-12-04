@@ -89,6 +89,15 @@ th{background:#f5f7f8}
 .history div{padding:7px 0;border-bottom:1px solid #e5e5e5}
 .import-summary{text-align:left;background:#f5f7f8;border-radius:10px;padding:12px}
 
+/* Guest number analysis */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 4px}
+.stat{background:#f5f7f8;border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--navy)}
+.stat span{display:block;font-size:12px;color:#52616b;margin-top:4px;line-height:1.35}
+.stat.wide{grid-column:1/-1}
+.stat.green b{color:var(--green)}.stat.amber b{color:var(--amber)}.stat.red b{color:var(--red)}
+.statline{font-size:13px;color:#52616b;margin:6px 2px;line-height:1.6}
+
 /* Export and batch print */
 .export-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px auto}
 .export-status{font-size:13px;text-align:center;color:#52616b;margin:8px}
@@ -170,6 +179,10 @@ th{background:#f5f7f8}
 <div id="importPreview"></div>
 <button id="confirmImportButton" class="green hidden" onclick="confirmImport()">Confirm and import invitations</button>
 <p id="importMsg" class="muted"></p>
+<hr>
+<h3>Guest number analysis</h3>
+<p class="muted">Counts exclude cancelled invitations. Refresh the register to update the figures.</p>
+<div id="guestStats" class="stats"></div>
 <hr>
 <h3>Registered invitations</h3>
 <p class="muted">Edit corrects a guest's display name. Cancel invalidates the invitation QR code but retains its record and admission history.</p>
@@ -443,6 +456,19 @@ async function confirmImport(){
  pendingImport=null;$('guestFile').value='';$('importPreview').innerHTML='';$('confirmImportButton').classList.add('hidden');await loadGuests();
 }
 
+function renderGuestStats(){
+ const box=$('guestStats');if(!box)return;
+ const num=v=>Number(v||0),limitOf=c=>Number(c.admission_limit||1);
+ const active=guestCache.filter(c=>!c.cancelled),cancelled=guestCache.length-active.length;
+ const singles=active.filter(c=>c.type==='single').length,doubles=active.length-singles;
+ const invited=active.reduce((n,c)=>n+limitOf(c),0),arrived=active.reduce((n,c)=>n+num(c.admitted_count),0);
+ const full=active.filter(c=>num(c.admitted_count)>=limitOf(c)).length,partial=active.filter(c=>num(c.admitted_count)>0&&num(c.admitted_count)<limitOf(c)).length,none=active.length-full-partial;
+ const pct=invited?Math.round(arrived/invited*100):0;
+ const bySize={};active.forEach(c=>{const k=limitOf(c);bySize[k]=(bySize[k]||0)+1;});
+ const sizeText=Object.keys(bySize).sort((a,b)=>a-b).map(k=>bySize[k]+' card(s) for '+k+' person(s)').join(' · ')||'No active invitations';
+ const tile=(value,label,cls)=>`<div class="stat ${cls||''}"><b>${value}</b><span>${label}</span></div>`;
+ box.innerHTML=tile(active.length,'Active invitation cards')+tile(invited,'Total people invited')+tile(singles,'Single cards (1 person)')+tile(doubles,'Double / group cards')+tile(arrived,'People arrived ('+pct+'%)','green')+tile(Math.max(0,invited-arrived),'People not yet arrived','amber')+tile(full,'Cards fully admitted','green')+tile(partial,'Cards partly admitted','amber')+tile(none,'Cards not yet admitted')+tile(cancelled,'Cancelled cards',cancelled?'red':'')+`<div class="stat wide"><span style="margin:0">${escapeHtml(sizeText)}</span></div>`;
+}
 async function loadGuests(){
  if(role!=='admin'||!eventRow)return;
  const {data,error}=await sb.rpc('admin_list_cards',{p_event_id:eventRow.id});
@@ -455,6 +481,7 @@ async function loadGuests(){
  if(cancelledError){$('guestTable').textContent='Could not load cancellation status: '+cancelledError.message;return;}
  const cancelledIds=new Set(Array.isArray(cancelledData)?cancelledData:[]);
  guestCache=guestCache.map(card=>({...card,cancelled:cancelledIds.has(card.invitation_id)}));
+ renderGuestStats();
  if(!guestCache.length){$('guestTable').innerHTML='<p class="muted">No invitations registered yet.</p>';}
  else{$('guestTable').innerHTML=`<table><thead><tr><th>Display name</th><th>Type</th><th>Admitted</th><th>Remaining</th><th>Status</th><th>Manage</th><th>Card</th></tr></thead><tbody>${guestCache.map(card=>`<tr><td>${escapeHtml(card.display_name)}</td><td>${escapeHtml(card.type)} · ${Number(card.admission_limit||1)} allowed</td><td>${Number(card.admitted_count||0)} / ${Number(card.admission_limit||1)}</td><td>${Number(card.remaining||0)}</td><td class="status">${card.cancelled?'CANCELLED':escapeHtml(admissionStatus(card.status))}</td><td><button class="secondary" ${card.cancelled?'disabled':''} onclick="editInvitation('${escapeHtml(card.invitation_id)}')">Edit</button><button class="red" ${card.cancelled?'disabled':''} onclick="cancelInvitation('${escapeHtml(card.invitation_id)}')">Cancel</button></td><td><button class="secondary" onclick="showInvitationCard('${escapeHtml(card.invitation_id)}')">View</button></td></tr>`).join('')}</tbody></table>`;}
  $('electronicSelect').innerHTML='<option value="">Select invitation</option>'+guestCache.map(card=>`<option value="${escapeHtml(card.invitation_id)}">${escapeHtml(card.display_name)}${card.cancelled?' · CANCELLED':''}</option>`).join('');
