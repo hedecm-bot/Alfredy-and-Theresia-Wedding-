@@ -75,14 +75,14 @@ th{background:#f5f7f8}
 .invite .det .dv{position:absolute;left:214px;top:2px;width:1px;height:56px;background:#c49a42}
 .invite .det b{display:block;font:700 8.3px/11px Cinzel,Georgia,serif;letter-spacing:.2px;color:#172b3a;margin-bottom:2px}
 .invite .det span{display:block;font:600 9.6px/12.4px Cinzel,Georgia,serif;color:#172b3a}
-.invite .qr{position:absolute;left:148px;top:394px;z-index:2;width:134px;height:134px;padding:6px;background:#fff;border:2px solid #c49a42;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0}
-.invite .qr img,.invite .qr canvas{display:block;width:118px!important;height:118px!important}
-.invite .ft{top:532px;font:600 8.2px/11px Cinzel,Georgia,serif;letter-spacing:1px}
-.invite .validbar{top:559px;left:125px;right:125px;height:24px;background:#172b3a;border:1.5px solid #c49a42;border-radius:12px;color:#fff;font:600 11px/21px Cinzel,Georgia,serif;letter-spacing:.8px}
-.invite .dress{position:absolute;top:52px;right:0;z-index:3;width:128px;padding:6px 6px 6px 14px;text-align:left;background:linear-gradient(#f3da95,#c9a04a 55%,#e6c476);border:1px solid #b58b4a;border-right:0;border-radius:16px 0 0 16px;box-shadow:0 1px 3px #0003;color:#172b3a}
-.invite .dress b{display:block;font:700 9.5px/12px Cinzel,Georgia,serif;margin-bottom:3px}
-.invite .dress div{font:700 8.6px/12px Cinzel,Georgia,serif;white-space:nowrap}
-.invite .dress .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#111;margin-right:4px;vertical-align:middle}
+.invite .qr{position:absolute;left:144px;top:394px;z-index:2;width:142px;height:142px;padding:4px;background:#fff;border:2px solid #c49a42;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0}
+.invite .qr img,.invite .qr canvas{display:block;width:130px!important;height:130px!important}
+.invite .ft{top:539px;font:600 8.2px/11px Cinzel,Georgia,serif;letter-spacing:1px}
+.invite .validbar{top:565px;left:125px;right:125px;height:22px;background:#172b3a;border:1.5px solid #c49a42;border-radius:12px;color:#fff;font:600 11px/19px Cinzel,Georgia,serif;letter-spacing:.8px}
+.invite .dress{position:absolute;top:44px;right:0;z-index:3;width:134px;padding:6px 4px 6px 12px;text-align:left;background:linear-gradient(#f3da95,#c9a04a 55%,#e6c476);border:1px solid #b58b4a;border-right:0;border-radius:16px 0 0 16px;box-shadow:0 1px 3px #0003;color:#172b3a}
+.invite .dress b{display:block;font:700 9.5px/12px Cinzel,Georgia,serif;margin-bottom:2px}
+.invite .dress div{font:700 8px/11.5px Cinzel,Georgia,serif;white-space:nowrap}
+.invite .dress .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#111;border:.5px solid #172b3a;margin-right:4px;vertical-align:middle}
 .invite .cancelled{position:absolute;left:20px;right:20px;top:4px;z-index:6;background:#fff;border:2px solid #b42318;color:#b42318;padding:5px;font:800 12px system-ui;letter-spacing:1.5px}
 .foot{text-align:center;color:#68747d;font-size:12px;padding:20px}
 .history{text-align:left;font-size:13px;font-weight:400;margin-top:12px}
@@ -521,7 +521,7 @@ function invitationMarkup(card,qrId){
  ${isCancelled?'<div class="cancelled">CANCELLED · NOT VALID FOR ADMISSION</div>':''}
  <div class="abs hd">TOGETHER WITH THEIR FAMILIES</div>
  <div class="abs rings"><i></i><svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true"><circle cx="10" cy="9" r="7" fill="none" stroke="#c49a42" stroke-width="2"/><circle cx="20" cy="9" r="7" fill="none" stroke="#c49a42" stroke-width="2"/></svg><i></i></div>
- <div class="dress"><b>DRESS CODE:</b><div><span class="dot"></span>Men: Black Suit</div><div><span class="dot"></span>Women: Orange</div></div>
+ <div class="dress"><b>DRESS CODE:</b><div><span class="dot"></span>Men: Black Suit</div><div style="margin-top:1px">Women:</div><div><span class="dot" style="background:#cc5500"></span>Burnt Orange – Kamati</div><div><span class="dot" style="background:#008080"></span>Teal Blue – Wageni</div><div><span class="dot" style="background:#7a9b3c"></span>Choroko Green – Maids</div><div><span class="dot" style="background:#ffcba4"></span>Peach – Ukweni</div></div>
  <div class="couple-photo" role="img" aria-label="Alfredy and Theresia"></div>
  <div class="abs joy">JOYFULLY INVITE YOU TO CELEBRATE THE WEDDING OF</div>
  <div class="abs names"><div class="n1">Alfred F. Mhina</div><div class="amp"><i></i>&amp;<i></i></div><div class="n2">Theresia P. Marcel</div></div>
